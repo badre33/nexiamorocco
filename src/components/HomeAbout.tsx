@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { Award, Globe, Users } from "lucide-react";
 
 const stats = [
-  { icon: Globe, number: "120+", label: "Countries Served" },
+  { icon: Globe, number: "118", label: "Countries Served" },
   { icon: Users, number: "30,000+", label: "Professionals" },
   { icon: Award, number: "50+", label: "Years Experience" },
 ];

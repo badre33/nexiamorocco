@@ -1,12 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { Award, Globe, Users } from "lucide-react";
-
-const stats = [
-  { icon: Globe, number: "118", label: "Countries Served" },
-  { icon: Users, number: "30,000+", label: "Professionals" },
-  { icon: Award, number: "50+", label: "Years Experience" },
-];
+import { Globe } from "lucide-react";
 
 export default function HomeAbout() {
   return (
@@ -30,23 +24,12 @@ export default function HomeAbout() {
           </div>
 
           {/* Stats */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-8">
-            {stats.map((stat, index) => (
-              <div
-                key={index}
-                className="bg-white p-8 rounded-lg shadow-professional text-center hover:shadow-hover transition-shadow duration-300"
-              >
-                <div className="bg-nexia-secondary/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                  <stat.icon className="h-8 w-8 text-nexia-secondary" />
-                </div>
-                <div className="text-3xl font-bold text-nexia-primary mb-2">
-                  {stat.number}
-                </div>
-                <div className="text-nexia-primary/70 font-medium">
-                  {stat.label}
-                </div>
-              </div>
-            ))}
+          <div className="bg-white p-8 rounded-lg shadow-professional text-center">
+            <div className="bg-nexia-secondary/10 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
+              <Globe className="h-8 w-8 text-nexia-secondary" />
+            </div>
+            <div className="text-3xl font-bold text-nexia-primary mb-2">118</div>
+            <div className="text-nexia-primary/70 font-medium">Countries in the Nexia network</div>
           </div>
         </div>
       </div>

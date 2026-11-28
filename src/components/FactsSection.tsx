@@ -27,7 +27,7 @@ const useMoroccoStats = (t: (k: string) => string): Stat[] => [
 ];
 
 /**
- * Le nombre de pays est issu de la brochure officielle Nexia 2026.
+ * Source du nombre de pays : nexia.com, 28 novembre 2026.
  */
 const useInternationalStats = (t: (k: string) => string): Stat[] => [
   { number: "519", label: t('facts.intlOffices') },

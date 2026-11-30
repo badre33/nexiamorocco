@@ -244,6 +244,16 @@ const notFound = renderRoute("/404", {
 await writeFile(join(distRoot, "404.html"), notFound);
 await writeFile(join(distRoot, "sitemap.xml"), renderSitemap());
 
+const hiddenArticles = Object.keys(routeConfig).filter(path => !Object.hasOwn(routes, path));
+if (hiddenArticles.length) {
+  const llmsPath = join(distRoot, "llms.txt");
+  const llms = await readFile(llmsPath, "utf8");
+  const publishedLinks = llms.split("\n").filter(line =>
+    !hiddenArticles.some(path => line.includes(`](${siteUrl}${path}/)`))
+  );
+  await writeFile(llmsPath, publishedLinks.join("\n"));
+}
+
 for (const [path, seo] of Object.entries(routes)) {
   if (!seo.robots.startsWith("index")) continue;
   const output = path === "/" ? join(distRoot, "index.html") : join(distRoot, path.slice(1), "index.html");

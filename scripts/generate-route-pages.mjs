@@ -7,6 +7,7 @@ const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const distRoot = join(projectRoot, "dist");
 const template = await readFile(join(distRoot, "index.html"), "utf8");
 const routes = JSON.parse(await readFile(join(projectRoot, "src/seo/routes.json"), "utf8"));
+const languageAlternates = JSON.parse(await readFile(join(projectRoot, "src/seo/language-alternates.json"), "utf8"));
 const siteUrl = "https://nexiamorocco.com";
 const serviceSource = await readFile(join(projectRoot, "src/data/servicePages.ts"), "utf8");
 const serviceModule = await import(`data:text/javascript;base64,${Buffer.from(ts.transpileModule(serviceSource, {
@@ -128,18 +129,29 @@ function renderSitemap() {
   };
   const entries = uniquePaths.map((path) => {
     const loc = path === "/" ? `${siteUrl}/` : `${siteUrl}${path}/`;
-    return `  <url>\n    <loc>${loc}</loc>\n    <changefreq>${frequencyFor(path)}</changefreq>\n    <priority>${priorityFor(path)}</priority>\n  </url>`;
+    const alternates = languageAlternates[path];
+    const languageLinks = alternates
+      ? Object.entries({ ...alternates, "x-default": alternates.fr })
+          .map(([lang, target]) => `\n    <xhtml:link rel="alternate" hreflang="${lang}" href="${siteUrl}${target}/" />`)
+          .join("")
+      : "";
+    return `  <url>\n    <loc>${loc}</loc>${languageLinks}\n    <changefreq>${frequencyFor(path)}</changefreq>\n    <priority>${priorityFor(path)}</priority>\n  </url>`;
   }).join("\n");
-  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`;
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}\n</urlset>\n`;
 }
 
 function renderRoute(path, seo) {
   const canonical = path === "/" ? `${siteUrl}/` : `${siteUrl}${path}/`;
-  let html = template
+  const alternates = languageAlternates[path];
+  const frenchUrl = alternates ? `${siteUrl}${alternates.fr}/` : canonical;
+  const englishLink = alternates
+    ? `\n    <link rel="alternate" hreflang="en" href="${siteUrl}${alternates.en}/" />`
+    : "";
+  let html = (alternates?.en === path ? template.replace('<html lang="fr">', '<html lang="en">') : template)
     .replace(/<title>[^<]*<\/title>/i, `<title>${escapeHtml(seo.title)}</title>`)
     .replace(/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${canonical}" />`)
-    .replace(/<link\s+rel=["']alternate["'][^>]*hreflang=["']fr["'][^>]*>/i, `<link rel="alternate" hreflang="fr" href="${canonical}" />`)
-    .replace(/<link\s+rel=["']alternate["'][^>]*hreflang=["']x-default["'][^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${canonical}" />`);
+    .replace(/<link\s+rel=["']alternate["'][^>]*hreflang=["']fr["'][^>]*>/i, `<link rel="alternate" hreflang="fr" href="${frenchUrl}" />${englishLink}`)
+    .replace(/<link\s+rel=["']alternate["'][^>]*hreflang=["']x-default["'][^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${frenchUrl}" />`);
 
   html = replaceMeta(html, 'name="description"', seo.description);
   html = replaceMeta(html, 'name="robots"', seo.robots);

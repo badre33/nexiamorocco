@@ -274,26 +274,26 @@ export const enServicePages: ServicePage[] = [
     serviceValue: "creation-societe",
     situations: [
       "Incorporating a subsidiary, branch, or representative office",
-      "Foreign investor entering the Moroccan market",
-      "Restructuring an existing legal structure",
+      "Entering the Moroccan market as a foreign investor",
+      "Restructuring an existing entity",
       "Post-incorporation compliance setup"
     ],
     services: [
       "Legal structure selection (SARL, SA, branch, rep office)",
-      "Incorporation and CRC registration",
+      "Incorporation and registration with the Commercial Register",
       "Capital account opening (compte CED for foreign investors)",
       "Accounting and payroll setup",
       "Tax registration and ongoing compliance"
     ],
     deliverables: [
-      "Incorporation file (statuts, PV, registre du commerce)",
+      "Incorporation documents (articles of association, meeting minutes and Commercial Register records)",
       "Tax and social registration certificates",
       "Chart of accounts and accounting setup",
       "Payroll processing framework"
     ],
     process: [
       { title: "Structuring", text: "We advise on the optimal legal form based on your activity, ownership, and tax profile." },
-      { title: "Incorporation", text: "We coordinate all filings with the CRC, tax authority, and relevant administrations." },
+      { title: "Incorporation", text: "We coordinate all filings with the Commercial Register, tax authority, and other relevant agencies." },
       { title: "Operational setup", text: "Accounting, payroll, and reporting frameworks are put in place before operations start." },
       { title: "Ongoing support", text: "Monthly or quarterly compliance handled by a dedicated team." }
     ],
@@ -313,8 +313,8 @@ export const enServicePages: ServicePage[] = [
     situations: [
       "Annual revenue or balance sheet above MAD 50 million",
       "Significant intercompany transactions (goods, services, IP, financing)",
-      "Tax audit with transfer pricing focus",
-      "New intercompany flows requiring policy documentation"
+      "A tax audit focused on transfer pricing",
+      "New intercompany transactions that need to be covered by a transfer pricing policy"
     ],
     services: [
       "Transfer pricing documentation (master file & local file)",
@@ -324,8 +324,8 @@ export const enServicePages: ServicePage[] = [
       "Advance pricing arrangement (APA) support"
     ],
     deliverables: [
-      "Master file (documentation groupe)",
-      "Local file (documentation locale)",
+      "Master file (group-level documentation)",
+      "Local file (documentation for the Moroccan entity)",
       "Benchmarking study",
       "Intercompany agreement templates",
       "Risk assessment memo"
@@ -339,7 +339,7 @@ export const enServicePages: ServicePage[] = [
     faq: [
       { question: "What is the documentation threshold in Morocco?", answer: "Companies with annual revenue or balance sheet exceeding MAD 50 million and related-party transactions must maintain transfer pricing documentation. It must be produced within 30 days of a tax authority request." },
       { question: "What penalty applies for missing documentation?", answer: "A penalty of 0.5% of undocumented transaction value applies, with a minimum of MAD 200,000 and a maximum of MAD 2,000,000 per fiscal year." },
-      { question: "Which transfer pricing methods are accepted in Morocco?", answer: "Morocco follows OECD guidelines. The comparable uncontrolled price (CUP), cost plus, resale minus, TNMM, and profit split methods are all applicable." }
+      { question: "Which transfer pricing methods are accepted in Morocco?", answer: "Morocco follows OECD guidelines. The comparable uncontrolled price (CUP), cost plus, resale price, transactional net margin (TNMM), and transactional profit split methods are all applicable." }
     ],
     related: ["conseil-fiscal-maroc", "prix-de-transfert-maroc", "due-diligence-maroc"]
   }

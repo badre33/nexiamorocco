@@ -1,0 +1,9 @@
+{
+  "/commissaire-aux-comptes-maroc": { "fr": "/commissaire-aux-comptes-maroc", "en": "/en/audit-services-morocco" },
+  "/en/audit-services-morocco": { "fr": "/commissaire-aux-comptes-maroc", "en": "/en/audit-services-morocco" },
+  "/conseil-fiscal-maroc": { "fr": "/conseil-fiscal-maroc", "en": "/en/tax-advisory-morocco" },
+  "/en/tax-advisory-morocco": { "fr": "/conseil-fiscal-maroc", "en": "/en/tax-advisory-morocco" },
+  "/creer-societe-maroc": { "fr": "/creer-societe-maroc", "en": "/en/set-up-company-morocco" },
+  "/en/set-up-company-morocco": { "fr": "/creer-societe-maroc", "en": "/en/set-up-company-morocco" },
+  "/en/transfer-pricing-morocco": { "fr": "/conseil-fiscal-maroc", "en": "/en/transfer-pricing-morocco" }
+}

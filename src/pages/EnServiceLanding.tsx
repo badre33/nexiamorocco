@@ -3,6 +3,7 @@ import { ArrowRight, Check, ChevronRight, Clock3, MessageCircle, ShieldCheck } f
 import { Link, useParams } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import MobileServiceContact from "@/components/MobileServiceContact";
 import { servicePageBySlug } from "@/data/servicePages";
 import { trackEvent } from "@/lib/analytics";
 import NotFound from "@/pages/NotFound";
@@ -174,6 +175,7 @@ export default function EnServiceLanding() {
         </section>
       </main>
       <Footer />
+      <MobileServiceContact slug={page.slug} language="en" />
     </div>
   );
 }

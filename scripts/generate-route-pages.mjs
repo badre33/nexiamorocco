@@ -7,7 +7,6 @@ const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const distRoot = join(projectRoot, "dist");
 const template = await readFile(join(distRoot, "index.html"), "utf8");
 const routes = JSON.parse(await readFile(join(projectRoot, "src/seo/routes.json"), "utf8"));
-const languageAlternates = JSON.parse(await readFile(join(projectRoot, "src/seo/language-alternates.json"), "utf8"));
 const siteUrl = "https://nexiamorocco.com";
 const serviceSource = await readFile(join(projectRoot, "src/data/servicePages.ts"), "utf8");
 const serviceModule = await import(`data:text/javascript;base64,${Buffer.from(ts.transpileModule(serviceSource, {
@@ -15,6 +14,7 @@ const serviceModule = await import(`data:text/javascript;base64,${Buffer.from(ts
 }).outputText).toString("base64")}`);
 const servicePages = serviceModule.servicePages;
 const servicePageBySlug = new Map(servicePages.map((page) => [page.slug, page]));
+const languageAlternates = JSON.parse(await readFile(join(projectRoot, "src/seo/language-alternates.json"), "utf8"));
 
 const escapeHtml = (value) => value
   .replaceAll("&", "&amp;")

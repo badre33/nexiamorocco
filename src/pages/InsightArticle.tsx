@@ -99,13 +99,11 @@ export default function InsightArticle() {
   const { language } = useSimpleLanguage();
   const lang = (language as "fr" | "en") || "fr";
 
-  if (!slug || !articleData[slug]) {
-    return <Navigate to="/perspectives-mondiales" replace />;
-  }
-
-  const article = articleData[slug];
+  const article = slug ? articleData[slug] : undefined;
+  const isPublished = article && (!article.isoDate || article.isoDate <= __BUILD_DATE__);
 
   useEffect(() => {
+    if (!isPublished || !article) return;
     const id = "article-schema";
     document.getElementById(id)?.remove();
     const script = document.createElement("script");
@@ -136,7 +134,11 @@ export default function InsightArticle() {
     });
     document.head.appendChild(script);
     return () => { document.getElementById(id)?.remove(); };
-  }, [slug, lang, article]);
+  }, [slug, lang, article, isPublished]);
+
+  if (!isPublished || !article) {
+    return <Navigate to="/perspectives-mondiales" replace />;
+  }
 
   const t = {
     backLink: lang === "fr" ? "Retour aux Perspectives Mondiales" : "Back to Global Perspectives",

@@ -139,7 +139,7 @@ export const articleData: Record<string, ArticleData> = {
         },
         {
           type: "paragraph",
-          text: "À titre indicatif (ces fourchettes sont construites sur la base de pratiques de marché observées, non de tarifs officiels) : pour une SARL atteignant le seuil d'obligation, les honoraires se situent généralement entre 30 000 et 80 000 MAD par exercice. Pour une SA de taille moyenne, entre 80 000 et 250 000 MAD. Pour les groupes consolidés ou les sociétés faisant appel public à l'épargne, les missions dépassent fréquemment 500 000 MAD.",
+          text: "Les honoraires du commissaire aux comptes ne sont pas réglementés au Maroc : ils se fixent librement selon la taille de l’entité, la complexité des opérations et le volume de travaux. Une proposition chiffrée est établie après un premier échange.",
         },
         {
           type: "h2",
@@ -254,7 +254,7 @@ export const articleData: Record<string, ArticleData> = {
         },
         {
           type: "paragraph",
-          text: "Statutory audit fees are not regulated in Morocco. They are freely negotiated between the company and the firm. As a market indicator (these ranges are based on observed market practices, not official rates): for an SARL reaching the obligation threshold, fees generally range between MAD 30,000 and 80,000 per financial year. For a medium-sized SA, between MAD 80,000 and 250,000. For consolidated groups or companies making a public appeal for savings, missions frequently exceed MAD 500,000.",
+          text: "Statutory audit fees are not regulated in Morocco. They are freely agreed based on the size of the entity, the complexity of its operations and the amount of work involved. A fee proposal is prepared after an initial discussion.",
         },
         {
           type: "h2",
@@ -745,24 +745,24 @@ export const articleData: Record<string, ArticleData> = {
         },
         {
           type: "h3",
-          text: "Le Fichier des Écritures Comptables (FEC)",
+          text: "Les fichiers comptables sous format électronique",
         },
         {
           type: "paragraph",
-          text: "En cas de vérification générale de comptabilité, l'entreprise doit remettre son FEC sous 30 jours. Ce fichier contient l'ensemble des écritures comptables de l'exercice au format CSV ou XML. Les erreurs les plus fréquentes constatées lors des contrôles :",
+          text: "En cas de vérification générale de comptabilité, l'entreprise doit remettre ses fichiers comptables sous format électronique. Ces fichiers contiennent l'ensemble des écritures comptables de l'exercice au format CSV ou XML. Les erreurs les plus fréquentes constatées lors des contrôles :",
         },
         {
           type: "bullets",
           items: [
-            "FEC incomplet ou ne couvrant pas l'ensemble des exercices vérifiés",
+            "Fichiers comptables sous format électronique incomplets ou ne couvrant pas l'ensemble des exercices vérifiés",
             "Format non conforme aux spécifications de la DGI",
-            "Incohérence entre le FEC et la liasse fiscale déposée",
+            "Incohérence entre les fichiers comptables sous format électronique et la liasse fiscale déposée",
             "Écritures d'extourne ou de régularisation absentes du fichier",
           ],
         },
         {
           type: "callout",
-          text: "La pénalité pour refus de remettre le FEC ou pour FEC non conforme est de 50 000 MAD par exercice vérifié. Elle s'applique même si la comptabilité est par ailleurs régulière.",
+          text: "La pénalité pour refus de remettre les fichiers comptables sous format électronique ou pour des fichiers non conformes est de 50 000 MAD par exercice vérifié. Elle s'applique même si la comptabilité est par ailleurs régulière.",
         },
         {
           type: "h2",
@@ -797,7 +797,7 @@ export const articleData: Record<string, ArticleData> = {
         {
           type: "bullets",
           items: [
-            "Auditer le système d'information comptable actuel : votre logiciel génère-t-il déjà un FEC conforme ? Peut-il exporter en XML structuré ?",
+            "Auditer le système d'information comptable actuel : votre logiciel génère-t-il déjà des fichiers comptables sous format électronique conformes ? Peut-il exporter en XML structuré ?",
             "Inventorier les flux de facturation : nombre de factures émises et reçues, canaux actuels, clients et fournisseurs concernés",
             "Évaluer les options de plateforme : solutions intégrées à votre ERP, plateformes SaaS dédiées, prestataires agréés",
             "Former les équipes comptables et commerciales au nouveau processus",
@@ -827,8 +827,8 @@ export const articleData: Record<string, ArticleData> = {
         },
         {
           type: "cta",
-          title: "Préparer votre conformité FEC et facturation électronique",
-          description: "Nexia Morocco accompagne les entreprises dans l'audit de leur système comptable, la mise en conformité FEC et la préparation aux futures obligations de facturation électronique au Maroc.",
+          title: "Préparer vos fichiers comptables sous format électronique et votre facturation électronique",
+          description: "Nexia Morocco accompagne les entreprises dans l'audit de leur système comptable, la mise en conformité des fichiers comptables sous format électronique et la préparation aux futures obligations de facturation électronique au Maroc.",
           button: "Parler à un expert",
         },
       ],
@@ -843,7 +843,7 @@ export const articleData: Record<string, ArticleData> = {
         },
         {
           type: "callout",
-          text: "The penalty for refusing to submit the electronic accounting file (FEC) or for a non-compliant FEC is MAD 50,000 per audited financial year. It applies even if the accounting is otherwise regular.",
+          text: "The penalty for refusing to submit accounting files in electronic format or for non-compliant files is MAD 50,000 per audited financial year. It applies even if the accounting is otherwise regular.",
         },
         {
           type: "h2",
@@ -860,7 +860,7 @@ export const articleData: Record<string, ArticleData> = {
         {
           type: "bullets",
           items: [
-            "Audit your current accounting system: does your software already generate a compliant FEC? Can it export to structured XML?",
+            "Audit your current accounting system: does your software already generate compliant accounting files in electronic format? Can it export to structured XML?",
             "Map your invoicing flows: number of invoices issued and received, current channels, affected customers and suppliers",
             "Evaluate platform options: ERP-integrated solutions, dedicated SaaS platforms, approved providers",
             "Train accounting and sales teams on the new process",
@@ -869,8 +869,8 @@ export const articleData: Record<string, ArticleData> = {
         },
         {
           type: "cta",
-          title: "Prepare your FEC compliance and e-invoicing readiness",
-          description: "Nexia Morocco supports companies in auditing their accounting systems, FEC compliance and preparing for future e-invoicing obligations in Morocco.",
+          title: "Prepare your accounting files in electronic format and prepare for e-invoicing",
+          description: "Nexia Morocco supports companies in auditing their accounting systems, compliance for accounting files in electronic format and preparing for future e-invoicing obligations in Morocco.",
           button: "Speak to an expert",
         },
       ],

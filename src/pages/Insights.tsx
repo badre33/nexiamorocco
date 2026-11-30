@@ -1,3 +1,4 @@
+import { articleData } from "@/data/articleData";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
@@ -420,6 +421,7 @@ The cost of medicines is both a symptom and a revealer. Behind it lies an essent
       en: "Governance"
     },
     author: "Nexia Morocco",
+    isoDate: "2027-02-25",
     date: {
       fr: "25 Février 2027",
       en: "February 25, 2027"
@@ -447,6 +449,7 @@ The cost of medicines is both a symptom and a revealer. Behind it lies an essent
       en: "International"
     },
     author: "Nexia Morocco",
+    isoDate: "2027-03-15",
     date: {
       fr: "15 Mars 2027",
       en: "March 15, 2027"
@@ -474,6 +477,7 @@ The cost of medicines is both a symptom and a revealer. Behind it lies an essent
       en: "Business Strategy"
     },
     author: "Nexia Morocco",
+    isoDate: "2027-04-05",
     date: {
       fr: "5 Avril 2027",
       en: "April 5, 2027"
@@ -524,7 +528,11 @@ export default function Insights() {
   const [currentPage, setCurrentPage] = useState(1);
   const articlesPerPage = 9;
 
-const filteredInsights = globalInsights.filter(insight => {
+  const filteredInsights = globalInsights.filter(insight => {
+    const sourceSlug = insight.source?.match(/\/perspectives-mondiales\/([^/?#]+)/)?.[1];
+    const publishedOn = insight.isoDate ?? (sourceSlug ? articleData[sourceSlug]?.isoDate : undefined);
+    if (publishedOn && publishedOn > __BUILD_DATE__) return false;
+
     const currentTitle = typeof insight.title === 'object' ? insight.title[language] || insight.title.fr : insight.title;
     const currentDescription = typeof insight.description === 'object' ? insight.description[language] || insight.description.fr : insight.description;
     

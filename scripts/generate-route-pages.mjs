@@ -6,12 +6,28 @@ import ts from "typescript";
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const distRoot = join(projectRoot, "dist");
 const template = await readFile(join(distRoot, "index.html"), "utf8");
-const routes = JSON.parse(await readFile(join(projectRoot, "src/seo/routes.json"), "utf8"));
+const buildDateTag = /<meta name="nexia-build-date" content="(\d{4}-\d{2}-\d{2})"\s*\/?>/;
+const buildDate = template.match(buildDateTag)?.[1];
+if (!buildDate) throw new Error("Missing article publication date in the Vite build");
+
+async function loadData(file) {
+  const source = await readFile(join(projectRoot, file), "utf8");
+  const { outputText } = ts.transpileModule(source, {
+    compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
+  });
+  return import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
+}
+
+const { articleData } = await loadData("src/data/articleData.ts");
+const routeConfig = JSON.parse(await readFile(join(projectRoot, "src/seo/routes.json"), "utf8"));
+const articlePrefix = "/perspectives-mondiales/";
+const routes = Object.fromEntries(Object.entries(routeConfig).filter(([path]) => {
+  if (!path.startsWith(articlePrefix)) return true;
+  const article = articleData[path.slice(articlePrefix.length)];
+  return !article?.isoDate || article.isoDate <= buildDate;
+}));
 const siteUrl = "https://nexiamorocco.com";
-const serviceSource = await readFile(join(projectRoot, "src/data/servicePages.ts"), "utf8");
-const serviceModule = await import(`data:text/javascript;base64,${Buffer.from(ts.transpileModule(serviceSource, {
-  compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 }
-}).outputText).toString("base64")}`);
+const serviceModule = await loadData("src/data/servicePages.ts");
 const servicePages = serviceModule.servicePages;
 const servicePageBySlug = new Map(servicePages.map((page) => [page.slug, page]));
 

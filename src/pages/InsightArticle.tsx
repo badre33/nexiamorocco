@@ -99,7 +99,7 @@ export default function InsightArticle() {
   const { language } = useSimpleLanguage();
   const lang = (language as "fr" | "en") || "fr";
 
-  if (!slug || !articleData[slug]) {
+  if (!slug || !articleData[slug] || (articleData[slug].isoDate ?? "") > __BUILD_DATE__) {
     return <Navigate to="/perspectives-mondiales" replace />;
   }
 

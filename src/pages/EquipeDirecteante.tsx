@@ -12,6 +12,7 @@ const teamMembers = [
     specialties: ["Audit & Commissariat aux comptes", "Expertise comptable", "Présidence de l'ordre des Experts-Comptables"],
     description: "Une longue carrière à son actif, depuis 1998, chez ORSIA Finance, KPMG International puis DARLY & CO AUDITING. Yassine EL MAGUIRI est expert comptable – commissaire aux comptes, mais également le Président de l'ordre des Experts-Comptables, Conseil Région de Casablanca et Sud. Yassine est l'associé-fondateur du cabinet Advisoris à Casablanca, avant l'opération de regroupement avec NEXIA, donnant naissance à un nouveau géant marocain du métier de l'audit, commissariat aux comptes et du conseil.",
     image: "/uploads/0e997ed8-ef54-4573-a7e6-0b1be1b3bb22.png",
+    // TODO bascule messagerie
     email: "y.elmaguiri@nexiafiducia.ma"
   },
   {

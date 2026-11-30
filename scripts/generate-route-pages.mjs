@@ -40,6 +40,7 @@ function renderStaticContent(path, seo) {
       <a href="${siteUrl}/perspectives-mondiales/">Perspectives</a>
       <a href="${siteUrl}/contact/">Contact</a>
     </nav>`;
+  // TODO bascule messagerie
   const footer = `
     <footer>
       <p><strong>Nexia Morocco</strong></p>
@@ -48,7 +49,7 @@ function renderStaticContent(path, seo) {
     </footer>`;
 
   if (!service) {
-    const heading = seo.title.split(" | ")[0];
+    const heading = seo.h1 ?? seo.title.split(" | ")[0];
     return `<div class="seo-static-shell">
       <header><a class="seo-brand" href="${siteUrl}/" aria-label="Nexia Morocco — Accueil">Nexia Morocco</a>${navigation}</header>
       <main>

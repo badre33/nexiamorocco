@@ -179,7 +179,7 @@ export const articleData: Record<string, ArticleData> = {
         {
           type: "cta",
           title: "Vous avez besoin d'un commissaire aux comptes ?",
-          description: "Nexia Morocco accompagne les sociétés marocaines dans leur obligation de commissariat aux comptes. Membre du réseau Nexia International (186 cabinets dans 119 pays), nous intervenons sur des missions d'audit légal, de certification de comptes et de conseil en gouvernance.",
+          description: "Nexia Morocco accompagne les sociétés marocaines dans leur obligation de commissariat aux comptes. Membre du réseau Nexia International (présent dans 118 pays), nous intervenons sur des missions d'audit légal, de certification de comptes et de conseil en gouvernance.",
           button: "Prendre contact",
         },
       ],
@@ -273,7 +273,7 @@ export const articleData: Record<string, ArticleData> = {
         {
           type: "cta",
           title: "Do you need a statutory auditor?",
-          description: "Nexia Morocco supports Moroccan companies in their statutory audit obligations. As a member of the Nexia International network (186 firms in 119 countries), we provide statutory audit, account certification and governance advisory services.",
+          description: "Nexia Morocco supports Moroccan companies in their statutory audit obligations. As a member of the Nexia International network (present in 118 countries), we provide statutory audit, account certification and governance advisory services.",
           button: "Get in touch",
         },
       ],
@@ -1011,7 +1011,7 @@ export const articleData: Record<string, ArticleData> = {
         {
           type: "cta",
           title: "Implanter votre filiale au Maroc avec Nexia Morocco",
-          description: "Nexia Morocco accompagne les investisseurs étrangers dans toutes les étapes de l'implantation : choix de structure, constitution, ouverture de comptes, conformité fiscale et sociale, reporting groupe. Membre du réseau Nexia International dans 119 pays.",
+          description: "Nexia Morocco accompagne les investisseurs étrangers dans toutes les étapes de l'implantation : choix de structure, constitution, ouverture de comptes, conformité fiscale et sociale, reporting groupe. Membre du réseau Nexia International dans 118 pays.",
           button: "Parler à notre équipe",
         },
       ],
@@ -1061,7 +1061,7 @@ export const articleData: Record<string, ArticleData> = {
         {
           type: "cta",
           title: "Set up your subsidiary in Morocco with Nexia Morocco",
-          description: "Nexia Morocco supports foreign investors through all stages of establishment: structure choice, incorporation, account opening, tax and social compliance, group reporting. Member of the Nexia International network in 119 countries.",
+          description: "Nexia Morocco supports foreign investors through all stages of establishment: structure choice, incorporation, account opening, tax and social compliance, group reporting. Member of the Nexia International network in 118 countries.",
           button: "Talk to our team",
         },
       ],

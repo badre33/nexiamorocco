@@ -1,6 +1,6 @@
 # Nexia Morocco
 
-> Nexia Morocco is a professional services firm based in Casablanca, Morocco, member of Nexia International — one of the world's leading independent networks of audit, accounting, tax, and advisory firms operating in over 120 countries.
+> Nexia Morocco is a professional services firm based in Casablanca, Morocco, member of Nexia International, one of the world's leading independent networks of audit, accounting, tax, and advisory firms operating in 118 countries.
 
 Nexia Morocco provides audit, accounting, tax, and advisory services to companies operating in Morocco, including multinationals, foreign investors, Moroccan groups, SMEs, and start-ups.
 
@@ -23,6 +23,7 @@ Nexia Morocco provides audit, accounting, tax, and advisory services to companie
 - Phone: +212 5 22 36 43 77
 - Website: https://nexiamorocco.com
 - Address (Casablanca): Beauséjour, Lot Amina, Rue Madiak Toudgha n° 43, Hay Essalam, Casablanca
+- Address (Tangier): Rés. Borj Miraflores, bureau 16, 1er étage, bd Mohammed VI, rue de France, New Center 3, Tanger
 
 ## In-depth articles and guides
 
@@ -56,4 +57,4 @@ Nexia Morocco provides audit, accounting, tax, and advisory services to companie
 
 ## About Nexia International
 
-Nexia International is a leading global network of independent accounting and business advisory firms. With member firms in over 120 countries, Nexia provides local expertise with global reach for audit, tax, and advisory services. More information: https://nexia.com
+Nexia International is a leading global network of independent accounting and business advisory firms. With member firms in 118 countries, Nexia provides local expertise with global reach for audit, tax, and advisory services. More information: https://nexia.com

@@ -30,6 +30,19 @@
   status = 301
   force = true
 
+# Add nexiafiducia.ma and www.nexiafiducia.ma as domain aliases at activation.
+[[redirects]]
+  from = "https://nexiafiducia.ma/*"
+  to = "https://nexiamorocco.com/:splat"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "https://www.nexiafiducia.ma/*"
+  to = "https://nexiamorocco.com/:splat"
+  status = 301
+  force = true
+
 # Keep one public URL for the About page.
 [[redirects]]
   from = "/about"

@@ -142,7 +142,7 @@ export const translations = {
     'contactForm.tabContact': 'Envoyer un message',
     'contactForm.tabPrivacy': 'Confidentialité garantie',
     'contactForm.privacyTitle': 'Vos données sont protégées',
-    'contactForm.privacyContent': 'Les informations recueillies sont traitées par Nexia Morocco pour répondre à votre demande. Conformément à la loi n° 09-08, vous disposez d\'un droit d\'accès, de rectification et d\'opposition, que vous pouvez exercer en écrivant à [adresse à fournir par Nexia].',
+    'contactForm.privacyContent': 'Les informations recueillies sont traitées par Nexia Morocco pour répondre à votre demande. Conformément à la loi n° 09-08, vous disposez d\'un droit d\'accès, de rectification et d\'opposition, que vous pouvez exercer par ce formulaire ou par courrier adressé à notre siège.',
     'contactForm.yourFirstName': 'Votre prénom',
     'contactForm.yourLastName': 'Votre nom',
     'contactForm.yourMessage': 'Votre message...',
@@ -710,7 +710,7 @@ export const translations = {
     'contactForm.tabContact': 'Send Message',
     'contactForm.tabPrivacy': 'Guaranteed Privacy',
     'contactForm.privacyTitle': 'Your data is protected',
-    'contactForm.privacyContent': 'Les informations recueillies sont traitées par Nexia Morocco pour répondre à votre demande. Conformément à la loi n° 09-08, vous disposez d\'un droit d\'accès, de rectification et d\'opposition, que vous pouvez exercer en écrivant à [adresse à fournir par Nexia].',
+    'contactForm.privacyContent': 'Nexia Morocco processes the information collected to respond to your request. Under Law No. 09-08, you have the right to access and correct your personal data and to object to its processing. You can exercise these rights through this form or by writing to our head office.',
     
     // Detailed Expertise Domains
     'expertise.audit.title': 'Audit & Statutory Audit',

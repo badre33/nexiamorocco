@@ -55,6 +55,7 @@ function renderStaticContent(path, seo) {
         <p class="seo-eyebrow">Audit · Expertise comptable · Fiscalité · Conseil</p>
         <h1>${escapeHtml(heading)}</h1>
         <p class="seo-lead">${escapeHtml(seo.description)}</p>
+        ${seo.officeAddress ? `<address>${escapeHtml(seo.officeAddress.streetAddress)}, ${escapeHtml(seo.officeAddress.addressLocality)}</address>` : ""}
         <p><a class="seo-cta" href="${siteUrl}/contact/">Échanger avec un expert</a></p>
       </main>${footer}
     </div>`;
@@ -200,6 +201,17 @@ function renderRoute(path, seo) {
       ]
     }).replaceAll("<", "\\u003c");
     html = html.replace("</head>", `    <script type="application/ld+json">${schema}</script>\n  </head>`);
+  }
+  if (seo.officeAddress) {
+    const officeSchema = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "AccountingService",
+      "@id": `${canonical}#office`,
+      name: seo.h1,
+      url: canonical,
+      address: { "@type": "PostalAddress", ...seo.officeAddress },
+    }).replaceAll("<", "\\u003c");
+    html = html.replace("</head>", `    <script type="application/ld+json">${officeSchema}</script>\n  </head>`);
   }
   const staticContent = renderStaticContent(path, seo);
   if (staticContent) {

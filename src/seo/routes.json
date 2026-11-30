@@ -190,6 +190,18 @@
     "robots": "index, follow",
     "type": "website"
   },
+  "/bureau-tanger": {
+    "title": "Bureau de Tanger | Nexia Morocco",
+    "h1": "Nexia Morocco, bureau de Tanger",
+    "description": "Retrouvez notre bureau à Tanger pour vos besoins en audit, expertise comptable et conseil.",
+    "robots": "index, follow",
+    "type": "website",
+    "officeAddress": {
+      "streetAddress": "Rés. Borj Miraflores, bureau 16, 1er étage, bd Mohammed VI, rue de France, New Center 3",
+      "addressLocality": "Tanger",
+      "addressCountry": "MA"
+    }
+  },
   "/contact": {
     "title": "Contacter Nexia Morocco | Casablanca & Tanger",
     "description": "Contactez les experts Nexia Morocco pour vos besoins en audit, expertise comptable, fiscalité et conseil à Casablanca ou Tanger.",

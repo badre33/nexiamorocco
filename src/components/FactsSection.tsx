@@ -6,7 +6,7 @@ import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
  *
  * Layout : grille sobre de chiffres, sans cartes colorées, sans icônes superflues.
  *   - À gauche : Nexia Morocco (4 chiffres)
- *   - À droite : Nexia International (3 chiffres)
+ *   - À droite : Nexia International (1 chiffre)
  *
  * Charte Nexia Website Guidelines 2023 :
  *   - Chiffres en Dark Teal #00323C (font-bold, gros)
@@ -30,8 +30,6 @@ const useMoroccoStats = (t: (k: string) => string): Stat[] => [
  * Source du nombre de pays : nexia.com, 28 novembre 2026.
  */
 const useInternationalStats = (t: (k: string) => string): Stat[] => [
-  { number: "519", label: t('facts.intlOffices') },
-  { number: "1 942", label: t('facts.intlPartners') },
   { number: "118", label: t('facts.intlCountries') },
 ];
 
@@ -76,7 +74,7 @@ export default function FactsSection() {
             </h3>
             <span className="text-sm text-nexia-primary/60 font-poppins">— {t('facts.intlTagline')}</span>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-y-10 gap-x-6">
+          <div className="grid grid-cols-2 gap-y-10 gap-x-6">
             {international.map((stat) => (
               <Cell key={stat.label} stat={stat} />
             ))}

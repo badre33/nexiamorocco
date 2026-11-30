@@ -31,7 +31,7 @@ const getSlides = (t: (key: string) => string) => [
 export default function RealHomeHero() {
   const { t } = useSimpleLanguage();
   const slides = getSlides(t);
-  const [currentSlide, setCurrentSlide] = useState(1); // Start at slide 2 (index 1)
+  const [currentSlide, setCurrentSlide] = useState(0);
 
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev === slides.length - 1 ? 0 : prev + 1));

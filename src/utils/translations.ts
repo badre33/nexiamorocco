@@ -13,8 +13,8 @@ export const translations = {
     'nav.contact': 'Contact',
     
     // Hero Section
-    'hero.slide1.title': 'L\'expertise de confiance, au service de votre performance',
-    'hero.slide1.subtitle': 'Audit, fiscalité, stratégie, conformité, corporate finance… Nos domaines d\'expertise s\'adaptent à vos enjeux au Maroc et à l\'international.',
+    'hero.slide1.title': 'Cabinet d\'audit, d\'expertise comptable et de conseil à Casablanca et Tanger',
+    'hero.slide1.subtitle': 'L\'expertise de confiance, au service de votre performance',
     'hero.slide1.button': 'Découvrir nos domaines d\'expertise',
     'hero.slide2.title': 'Une signature locale, un réseau mondial',
     'hero.slide2.subtitle': 'Nexia Morocco, membre du réseau Nexia International, accompagne les entreprises marocaines et étrangères avec un engagement d\'excellence, d\'éthique et de proximité.',
@@ -90,10 +90,8 @@ export const translations = {
     'facts.intlRevenue': 'USD de revenus réseau',
     'facts.intlRank': 'Réseau mondial (CA)',
     'facts.intlCountries': 'Pays couverts',
-    'facts.intlOffices': 'Bureaux dans le monde',
     'facts.intlContinents': 'Continents',
     'facts.intlProfessionals': 'Professionnels',
-    'facts.intlPartners': 'Associés',
     
     // Our Services Menu
     'servicesMenu.excellenceTitle': 'Excellence & Expertise',
@@ -413,8 +411,8 @@ export const translations = {
     'nav.contact': 'Contact',
     
     // Hero Section
-    'hero.slide1.title': 'Trusted expertise, at the service of your performance',
-    'hero.slide1.subtitle': 'Audit, taxation, strategy, compliance, corporate finance... Our areas of expertise adapt to your challenges in Morocco and internationally.',
+    'hero.slide1.title': 'Audit, accounting and advisory firm in Casablanca and Tangier',
+    'hero.slide1.subtitle': 'Trusted expertise, at the service of your performance',
     'hero.slide1.button': 'Discover our areas of expertise',
     'hero.slide2.title': 'A local signature, a global network',
     'hero.slide2.subtitle': 'Nexia Morocco, member of the Nexia International network, supports Moroccan and foreign companies with a commitment to excellence, ethics and proximity.',
@@ -490,10 +488,8 @@ export const translations = {
     'facts.intlRevenue': 'USD network revenue',
     'facts.intlRank': 'Global ranking (revenue)',
     'facts.intlCountries': 'Countries covered',
-    'facts.intlOffices': 'Offices worldwide',
     'facts.intlContinents': 'Continents',
     'facts.intlProfessionals': 'Professionals',
-    'facts.intlPartners': 'Partners',
     
     // Our Services Menu
     'servicesMenu.excellenceTitle': 'Excellence & Expertise',

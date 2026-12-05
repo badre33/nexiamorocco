@@ -1,3 +1,4 @@
+import routes from "@/seo/routes.json";
 import { Linkedin } from "lucide-react";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 
@@ -88,10 +89,12 @@ export default function Footer() {
             </p>
           </address>
           <address className="not-italic">
-            <h3 className="text-lg font-semibold font-poppins mb-2">Bureau de Tanger</h3>
+            <h3 className="text-lg font-semibold font-poppins mb-2"><a href="/bureau-tanger/">Bureau de Tanger</a></h3>
             <p className="text-white/90 font-poppins text-sm leading-relaxed">
-              Lotissement New Center, Lots 3, Étage 1 N°16, Tanger, Maroc<br />
-              <a href="tel:+212531295075" className="hover:text-nexia-primary transition-colors">+212 5 31 29 50 75</a>
+              {routes["/bureau-tanger"].officeAddress.streetAddress}, {routes["/bureau-tanger"].officeAddress.addressLocality}<br />
+              <a href={`tel:${routes["/bureau-tanger"].officePhone.number}`} className="hover:text-nexia-primary transition-colors">
+                {routes["/bureau-tanger"].officePhone.label}
+              </a>
             </p>
           </address>
         </div>

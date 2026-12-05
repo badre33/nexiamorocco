@@ -18,6 +18,7 @@ import EtudesDeCas from "./pages/EtudesDeCas";
 import Insights from "./pages/Insights";
 import MedicamentArticle from "./pages/MedicamentArticle";
 import InsightArticle from "./pages/InsightArticle";
+import TangierOffice from "./pages/TangierOffice";
 import EnServiceLanding from "./pages/EnServiceLanding";
 import NotFound from "./pages/NotFound";
 import ThankYou from "./pages/ThankYou";
@@ -54,6 +55,7 @@ const App = () => (
               <Route path="/perspectives-mondiales/:slug" element={<InsightArticle />} />
               <Route path="/en/:slug" element={<EnServiceLanding />} />
               <Route path="/etudes-de-cas" element={<EtudesDeCas />} />
+              <Route path="/bureau-tanger" element={<TangierOffice />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/merci" element={<ThankYou />} />
               <Route path="/:slug" element={<ServiceLanding />} />

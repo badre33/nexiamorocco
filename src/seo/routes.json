@@ -191,6 +191,35 @@
     "robots": "index, follow",
     "type": "website"
   },
+  "/bureau-tanger": {
+    "title": "Bureau de Tanger | Nexia Morocco",
+    "h1": "Cabinet d'audit et d'expertise comptable à Tanger",
+    "officeIntro": "Le bureau de Tanger de Nexia Morocco, membre du réseau Nexia présent dans 118 pays, accompagne les entreprises du nord du Maroc et les investisseurs étrangers dans leurs missions d’audit, d’expertise comptable et de conseil.",
+    "officePhone": { "label": "+212 5 31 29 50 75", "number": "+212531295075" },
+    "officeWhatsApp": "https://wa.me/212699024526",
+    "officeFaq": [
+      {
+        "question": "Intervenez-vous auprès des entreprises de la zone franche de Tanger ?",
+        "answer": "Oui, selon la nature de la mission. Nous échangeons avec votre équipe pour préciser vos besoins et le périmètre de notre intervention."
+      },
+      {
+        "question": "Pouvez-vous accompagner une filiale de groupe étranger à Tanger ?",
+        "answer": "Oui. Selon vos besoins, nous pouvons accompagner l’implantation ou le suivi de la filiale, notamment pour la comptabilité et le reporting à la maison mère."
+      },
+      {
+        "question": "Comment obtenir une proposition ?",
+        "answer": "Appelez le bureau ou contactez-nous par WhatsApp ou via le formulaire. Un premier échange permet de définir vos besoins et de préparer une proposition adaptée."
+      }
+    ],
+    "description": "Retrouvez notre bureau à Tanger pour vos besoins en audit, expertise comptable et conseil.",
+    "robots": "index, follow",
+    "type": "website",
+    "officeAddress": {
+      "streetAddress": "Rés. Borj Miraflores, bureau 16, 1er étage, bd Mohammed VI, rue de France, New Center 3",
+      "addressLocality": "Tanger",
+      "addressCountry": "MA"
+    }
+  },
   "/contact": {
     "title": "Contacter Nexia Morocco | Casablanca & Tanger",
     "description": "Contactez les experts Nexia Morocco pour vos besoins en audit, expertise comptable, fiscalité et conseil à Casablanca ou Tanger.",

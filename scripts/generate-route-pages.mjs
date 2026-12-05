@@ -71,8 +71,18 @@ function renderStaticContent(path, seo) {
       <header><a class="seo-brand" href="${siteUrl}/" aria-label="Nexia Morocco — Accueil">Nexia Morocco</a>${navigation}</header>
       <main>
         <p class="seo-eyebrow">Audit · Expertise comptable · Fiscalité · Conseil</p>
-        <h1>${escapeHtml(heading)}</h1>
-        <p class="seo-lead">${escapeHtml(seo.description)}</p>
+        <h1>${escapeHtml(seo.officeAddress ? seo.h1 : heading)}</h1>
+        <p class="seo-lead">${escapeHtml(seo.officeIntro ?? seo.description)}</p>
+        ${seo.officeAddress ? `
+          <address>${escapeHtml(seo.officeAddress.streetAddress)}, ${escapeHtml(seo.officeAddress.addressLocality)}</address>
+          <p><a class="seo-cta" href="tel:${seo.officePhone.number}">Appeler le ${escapeHtml(seo.officePhone.label)}</a>
+            <a class="seo-cta" href="${seo.officeWhatsApp}">WhatsApp</a></p>
+          <section><h2>Nos services</h2><ul>
+            ${servicePages.map(({ slug, title }) => `<li><a href="${routeHref(slug)}">${escapeHtml(title)}</a></li>`).join("")}
+          </ul></section>
+          <section><h2>Questions fréquentes</h2>
+            ${seo.officeFaq.map(({ question, answer }) => `<article><h3>${escapeHtml(question)}</h3><p>${escapeHtml(answer)}</p></article>`).join("")}
+          </section>` : ""}
         <p><a class="seo-cta" href="${siteUrl}/contact/">Échanger avec un expert</a></p>
       </main>${footer}
     </div>`;
@@ -229,6 +239,18 @@ function renderRoute(path, seo) {
       ]
     }).replaceAll("<", "\\u003c");
     html = html.replace("</head>", `    <script type="application/ld+json">${schema}</script>\n  </head>`);
+  }
+  if (seo.officeAddress) {
+    const officeSchema = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "AccountingService",
+      "@id": `${canonical}#office`,
+      name: "Nexia Morocco, bureau de Tanger",
+      url: canonical,
+      telephone: seo.officePhone.number,
+      address: { "@type": "PostalAddress", ...seo.officeAddress },
+    }).replaceAll("<", "\\u003c");
+    html = html.replace("</head>", `    <script type="application/ld+json">${officeSchema}</script>\n  </head>`);
   }
   const staticContent = renderStaticContent(path, seo);
   if (staticContent) {

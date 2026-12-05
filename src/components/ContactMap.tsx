@@ -1,13 +1,15 @@
+import routes from "@/seo/routes.json";
 import { useState } from "react";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 
-// Embeds Google Maps correspondant exactement aux fiches Google Business Profile
-// (q = nom de l'établissement + adresse => affiche le pin de la fiche, pas une simple coordonnée)
+const { streetAddress, addressLocality } = routes["/bureau-tanger"].officeAddress;
+const tangierAddress = `${streetAddress}, ${addressLocality}`;
+const tangierQuery = encodeURIComponent(`Nexia Morocco, ${tangierAddress}`);
+
 const OFFICE_MAPS = {
   casablanca:
     "https://www.google.com/maps?q=33.569462,-7.655947&z=16&output=embed",
-  tanger:
-    "https://www.google.com/maps?q=Nexia+Morocco,+Lotissement+New+Center,+Tanger&z=16&output=embed",
+  tanger: `https://www.google.com/maps?q=${tangierQuery}&z=16&output=embed`,
 } as const;
 type OfficeKey = keyof typeof OFFICE_MAPS;
 
@@ -64,7 +66,7 @@ export default function ContactMap() {
             title={
               activeOffice === "casablanca"
                 ? "Nexia Morocco, Beauséjour, Lot Amina, Rue Madiak Toudgha n°43, Hay Essalam, Casablanca"
-                : "Nexia Morocco, Bureau de Tanger, Lotissement New Center"
+                : `Nexia Morocco, ${tangierAddress}`
             }
           />
         </div>
@@ -122,15 +124,16 @@ export default function ContactMap() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-nexia-primary mb-2">{t('contactMap.office2')}</h3>
-                <p className="text-gray-600 text-sm mb-1">Lotissement New Center Lots 3</p>
-                <p className="text-gray-600 text-sm mb-1">Etage 1, N°16</p>
-                <p className="text-gray-600 text-sm mb-3">Tanger - Maroc</p>
+                <p className="text-gray-600 text-sm mb-3">{tangierAddress}</p>
                 <div className="flex flex-col gap-2">
-                  <a href="tel:+212531295075" data-tracking-location="contact_map_tanger" className="text-nexia-secondary hover:text-nexia-primary font-medium">
-                    05 31 29 50 75
+                  <a
+                    href="/bureau-tanger/"
+                    className="text-sm font-medium text-nexia-secondary hover:text-nexia-primary"
+                  >
+                    {t('contactMap.office2')}
                   </a>
                   <a
-                    href="https://www.google.com/maps/search/?api=1&query=Nexia+Morocco+Lotissement+New+Center+Tanger"
+                    href={`https://www.google.com/maps/search/?api=1&query=${tangierQuery}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     data-tracking-location="contact_map_tanger"

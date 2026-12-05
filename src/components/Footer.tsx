@@ -91,7 +91,10 @@ export default function Footer() {
           <address className="not-italic">
             <h3 className="text-lg font-semibold font-poppins mb-2"><a href="/bureau-tanger/">Bureau de Tanger</a></h3>
             <p className="text-white/90 font-poppins text-sm leading-relaxed">
-              {routes["/bureau-tanger"].officeAddress.streetAddress}, {routes["/bureau-tanger"].officeAddress.addressLocality}
+              {routes["/bureau-tanger"].officeAddress.streetAddress}, {routes["/bureau-tanger"].officeAddress.addressLocality}<br />
+              <a href={`tel:${routes["/bureau-tanger"].officePhone.number}`} className="hover:text-nexia-primary transition-colors">
+                {routes["/bureau-tanger"].officePhone.label}
+              </a>
             </p>
           </address>
         </div>

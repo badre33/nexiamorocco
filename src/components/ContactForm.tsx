@@ -647,17 +647,6 @@ export default function ContactForm() {
               {errors.message && <p className="text-red-500 text-sm font-medium">{errors.message}</p>}
             </div>
 
-            {/* Information Note */}
-            <div className="bg-gradient-to-r from-blue-50 to-nexia-secondary/5 border border-blue-200 rounded-xl p-4">
-              <div className="flex items-start gap-3">
-                <CheckCircle className="w-5 h-5 text-nexia-secondary mt-0.5 flex-shrink-0" />
-                <div className="text-sm text-blue-800">
-                  <p className="font-semibold mb-1">{t('contactForm.tabPrivacy')}</p>
-                  <p className="text-blue-700">{t('contactForm.privacyContent')}</p>
-                </div>
-              </div>
-            </div>
-
             {/* Submit Button */}
             <div className="flex justify-center pt-6">
               <Button
@@ -679,6 +668,17 @@ export default function ContactForm() {
               </Button>
             </div>
           </form>
+          {/* Information Note */}
+          <div className="bg-gradient-to-r from-blue-50 to-nexia-secondary/5 border border-blue-200 rounded-xl p-4">
+            <div className="flex items-start gap-3">
+              <CheckCircle className="w-5 h-5 text-nexia-secondary mt-0.5 flex-shrink-0" />
+              <div className="text-sm text-blue-800">
+                <p className="font-semibold mb-1">{t('contactForm.tabPrivacy')}</p>
+                <p className="text-blue-700">{t('contactForm.privacyContent')}</p>
+              </div>
+            </div>
+          </div>
+
         </div>
       </div>
     </section>

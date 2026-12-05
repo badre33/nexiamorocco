@@ -71,8 +71,11 @@
     var target = event.target instanceof Element ? event.target.closest("a[href]") : null;
     if (!target) return;
     var href = target.href;
+    var locationName = target.dataset.trackingLocation || "seo_landing_page";
     if (href.indexOf("tel:") === 0) {
-      track("phone_click", { link_location: "seo_landing_page" });
+      track("phone_click", { link_location: locationName });
+    } else if (target.hostname === "wa.me") {
+      track("whatsapp_click", { link_location: locationName });
     } else if (href.indexOf("/contact") !== -1) {
       track("cta_click", {
         link_location: "seo_landing_page",

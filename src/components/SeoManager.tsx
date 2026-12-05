@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import routeSeo from "@/seo/routes.json";
+import languageAlternates from "@/seo/language-alternates.json";
 
 type SeoEntry = {
   title: string;
@@ -49,7 +50,10 @@ export default function SeoManager() {
       type: "website",
     };
     const canonical = path === "/" ? `${SITE_URL}/` : `${SITE_URL}${path}/`;
-    const language = new URLSearchParams(location.search).get("lang") === "en" ? "en" : "fr";
+    const alternates = (languageAlternates as Record<string, { fr: string; en: string }>)[path];
+    const frenchUrl = alternates ? `${SITE_URL}${alternates.fr}/` : canonical;
+    const isEnglishRoute = alternates?.en === path;
+    const language = isEnglishRoute || new URLSearchParams(location.search).get("lang") === "en" ? "en" : "fr";
 
     document.documentElement.lang = language;
     document.title = seo.title;
@@ -65,9 +69,13 @@ export default function SeoManager() {
     setMeta('meta[name="twitter:description"]', "name", "twitter:description", seo.description);
     setMeta('meta[name="twitter:image"]', "name", "twitter:image", SOCIAL_IMAGE);
     setLink("canonical", canonical);
-    document.head.querySelector('link[rel="alternate"][hreflang="en"]')?.remove();
-    setLink("alternate", canonical, "fr");
-    setLink("alternate", canonical, "x-default");
+    if (alternates) {
+      setLink("alternate", `${SITE_URL}${alternates.en}/`, "en");
+    } else {
+      document.head.querySelector('link[rel="alternate"][hreflang="en"]')?.remove();
+    }
+    setLink("alternate", frenchUrl, "fr");
+    setLink("alternate", frenchUrl, "x-default");
     const schemaId = "route-structured-data";
     document.getElementById(schemaId)?.remove();
     if (seo.schemaType === "Service") {

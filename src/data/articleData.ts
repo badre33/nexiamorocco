@@ -749,7 +749,7 @@ export const articleData: Record<string, ArticleData> = {
         },
         {
           type: "paragraph",
-          text: "En cas de vérification générale de comptabilité, l'entreprise doit remettre ses fichiers comptables sous format électronique. Ces fichiers contiennent l'ensemble des écritures comptables de l'exercice au format CSV ou XML. Les erreurs les plus fréquentes constatées lors des contrôles :",
+          text: "En cas de vérification générale de comptabilité, l'entreprise doit remettre ses fichiers comptables sous format électronique. Ces fichiers contiennent l'ensemble des écritures comptables de l'exercice. Les erreurs les plus fréquentes constatées lors des contrôles :",
         },
         {
           type: "bullets",
@@ -797,7 +797,7 @@ export const articleData: Record<string, ArticleData> = {
         {
           type: "bullets",
           items: [
-            "Auditer le système d'information comptable actuel : votre logiciel génère-t-il déjà des fichiers comptables sous format électronique conformes ? Peut-il exporter en XML structuré ?",
+            "Auditer le système d'information comptable actuel : votre logiciel génère-t-il déjà des fichiers comptables sous format électronique conformes ?",
             "Inventorier les flux de facturation : nombre de factures émises et reçues, canaux actuels, clients et fournisseurs concernés",
             "Évaluer les options de plateforme : solutions intégrées à votre ERP, plateformes SaaS dédiées, prestataires agréés",
             "Former les équipes comptables et commerciales au nouveau processus",
@@ -860,7 +860,7 @@ export const articleData: Record<string, ArticleData> = {
         {
           type: "bullets",
           items: [
-            "Audit your current accounting system: does your software already generate compliant accounting files in electronic format? Can it export to structured XML?",
+            "Audit your current accounting system: does your software already generate compliant accounting files in electronic format?",
             "Map your invoicing flows: number of invoices issued and received, current channels, affected customers and suppliers",
             "Evaluate platform options: ERP-integrated solutions, dedicated SaaS platforms, approved providers",
             "Train accounting and sales teams on the new process",

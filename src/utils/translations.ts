@@ -13,6 +13,9 @@ export const translations = {
     'nav.contact': 'Contact',
     
     // Hero Section
+    'header.mobileMenu': 'Menu principal',
+    'hero.previousSlide': 'Diapositive précédente',
+    'hero.nextSlide': 'Diapositive suivante',
     'hero.slide1.title': 'Cabinet d\'audit, d\'expertise comptable et de conseil à Casablanca et Tanger',
     'hero.slide1.subtitle': 'L\'expertise de confiance, au service de votre performance',
     'hero.slide1.button': 'Découvrir nos domaines d\'expertise',
@@ -411,6 +414,9 @@ export const translations = {
     'nav.contact': 'Contact',
     
     // Hero Section
+    'header.mobileMenu': 'Main menu',
+    'hero.previousSlide': 'Previous slide',
+    'hero.nextSlide': 'Next slide',
     'hero.slide1.title': 'Audit, accounting and advisory firm in Casablanca and Tangier',
     'hero.slide1.subtitle': 'Trusted expertise, at the service of your performance',
     'hero.slide1.button': 'Discover our areas of expertise',

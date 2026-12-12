@@ -1,0 +1,165 @@
+{
+  "/uploads/622c05eb-5be8-4d65-8337-8b1100601dbb.png": {
+    "src": "/images/home/622c05eb-5be8-4d65-8337-8b1100601dbb-1440.webp",
+    "width": 1440,
+    "height": 728,
+    "srcSet": "/images/home/622c05eb-5be8-4d65-8337-8b1100601dbb-640.webp 640w, /images/home/622c05eb-5be8-4d65-8337-8b1100601dbb-960.webp 960w, /images/home/622c05eb-5be8-4d65-8337-8b1100601dbb-1440.webp 1440w",
+    "mobileSrcSet": "/images/home/hero-portrait-480.webp 480w, /images/home/hero-portrait-720.webp 720w, /images/home/hero-portrait-960.webp 960w"
+  },
+  "/nexia-morocco-logo.png": {
+    "src": "/images/home/nexia-morocco-logo-400.webp",
+    "width": 400,
+    "height": 229,
+    "srcSet": null
+  },
+  "/uploads/c6eaa709-a9e2-42bc-8d20-36f8616c4e6e.png": {
+    "src": "/images/home/c6eaa709-a9e2-42bc-8d20-36f8616c4e6e-1536.webp",
+    "width": 1536,
+    "height": 1151,
+    "srcSet": "/images/home/c6eaa709-a9e2-42bc-8d20-36f8616c4e6e-480.webp 480w, /images/home/c6eaa709-a9e2-42bc-8d20-36f8616c4e6e-1536.webp 1536w"
+  },
+  "/uploads/cef4902e-b1e7-4925-9e79-9a625447ce65.png": {
+    "src": "/images/home/cef4902e-b1e7-4925-9e79-9a625447ce65-1536.webp",
+    "width": 1536,
+    "height": 803,
+    "srcSet": "/images/home/cef4902e-b1e7-4925-9e79-9a625447ce65-480.webp 480w, /images/home/cef4902e-b1e7-4925-9e79-9a625447ce65-1536.webp 1536w"
+  },
+  "/uploads/e819835e-38b7-425e-917b-276faa067599.png": {
+    "src": "/images/home/e819835e-38b7-425e-917b-276faa067599-768.webp",
+    "width": 768,
+    "height": 512,
+    "srcSet": "/images/home/e819835e-38b7-425e-917b-276faa067599-480.webp 480w, /images/home/e819835e-38b7-425e-917b-276faa067599-768.webp 768w"
+  },
+  "/uploads/3ee486b2-8d9a-4f08-b3a6-37819c7f9273.png": {
+    "src": "/images/home/3ee486b2-8d9a-4f08-b3a6-37819c7f9273-768.webp",
+    "width": 768,
+    "height": 516,
+    "srcSet": "/images/home/3ee486b2-8d9a-4f08-b3a6-37819c7f9273-480.webp 480w, /images/home/3ee486b2-8d9a-4f08-b3a6-37819c7f9273-768.webp 768w"
+  },
+  "/uploads/6b743136-5ea7-43a5-959d-0cdcee6f4b63.png": {
+    "src": "/images/home/6b743136-5ea7-43a5-959d-0cdcee6f4b63-768.webp",
+    "width": 768,
+    "height": 405,
+    "srcSet": "/images/home/6b743136-5ea7-43a5-959d-0cdcee6f4b63-480.webp 480w, /images/home/6b743136-5ea7-43a5-959d-0cdcee6f4b63-768.webp 768w"
+  },
+  "/uploads/461ab464-dd40-429d-aa6b-df6c27d93c9e.png": {
+    "src": "/images/home/461ab464-dd40-429d-aa6b-df6c27d93c9e-1536.webp",
+    "width": 1536,
+    "height": 901,
+    "srcSet": "/images/home/461ab464-dd40-429d-aa6b-df6c27d93c9e-480.webp 480w, /images/home/461ab464-dd40-429d-aa6b-df6c27d93c9e-1536.webp 1536w"
+  },
+  "/uploads/59726acf-0a45-496a-88e6-79f58a0fb51d.png": {
+    "src": "/images/home/59726acf-0a45-496a-88e6-79f58a0fb51d-320.webp",
+    "width": 320,
+    "height": 268,
+    "srcSet": null
+  },
+  "/uploads/01471ff8-a45a-4917-9e88-21cc4de0456d.png": {
+    "src": "/images/home/01471ff8-a45a-4917-9e88-21cc4de0456d-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/home/01471ff8-a45a-4917-9e88-21cc4de0456d-480.webp 480w, /images/home/01471ff8-a45a-4917-9e88-21cc4de0456d-768.webp 768w"
+  },
+  "/uploads/31bfa1ea-3054-4d56-967c-b20714ac5574.png": {
+    "src": "/images/home/31bfa1ea-3054-4d56-967c-b20714ac5574-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/home/31bfa1ea-3054-4d56-967c-b20714ac5574-480.webp 480w, /images/home/31bfa1ea-3054-4d56-967c-b20714ac5574-768.webp 768w"
+  },
+  "/uploads/53f46a0f-ef88-4282-bd21-b005312754ce.png": {
+    "src": "/images/home/53f46a0f-ef88-4282-bd21-b005312754ce-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/home/53f46a0f-ef88-4282-bd21-b005312754ce-480.webp 480w, /images/home/53f46a0f-ef88-4282-bd21-b005312754ce-768.webp 768w"
+  },
+  "/uploads/4bed1dd7-b5f8-4423-abf2-a25ceac03f9d.png": {
+    "src": "/images/home/4bed1dd7-b5f8-4423-abf2-a25ceac03f9d-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/home/4bed1dd7-b5f8-4423-abf2-a25ceac03f9d-480.webp 480w, /images/home/4bed1dd7-b5f8-4423-abf2-a25ceac03f9d-768.webp 768w"
+  },
+  "/uploads/a7f22a1b-43e9-4c44-a47d-df43bbab5901.png": {
+    "src": "/images/home/a7f22a1b-43e9-4c44-a47d-df43bbab5901-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/home/a7f22a1b-43e9-4c44-a47d-df43bbab5901-480.webp 480w, /images/home/a7f22a1b-43e9-4c44-a47d-df43bbab5901-768.webp 768w"
+  },
+  "/uploads/0506b088-dd85-416f-a9a3-bc15fac33d20.png": {
+    "src": "/images/home/0506b088-dd85-416f-a9a3-bc15fac33d20-768.webp",
+    "width": 768,
+    "height": 571,
+    "srcSet": "/images/home/0506b088-dd85-416f-a9a3-bc15fac33d20-480.webp 480w, /images/home/0506b088-dd85-416f-a9a3-bc15fac33d20-768.webp 768w"
+  },
+  "/uploads/c77098e9-3f18-4389-b9e1-012be59e78dd.png": {
+    "src": "/images/home/c77098e9-3f18-4389-b9e1-012be59e78dd-768.webp",
+    "width": 768,
+    "height": 571,
+    "srcSet": "/images/home/c77098e9-3f18-4389-b9e1-012be59e78dd-480.webp 480w, /images/home/c77098e9-3f18-4389-b9e1-012be59e78dd-768.webp 768w"
+  },
+  "/uploads/90493dfc-c495-4692-97e9-4d6c1478d8e1.png": {
+    "src": "/images/home/90493dfc-c495-4692-97e9-4d6c1478d8e1-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/home/90493dfc-c495-4692-97e9-4d6c1478d8e1-480.webp 480w, /images/home/90493dfc-c495-4692-97e9-4d6c1478d8e1-768.webp 768w"
+  },
+  "/uploads/888e9d03-6404-4ee8-871e-6b4893b19f2a.png": {
+    "src": "/images/home/888e9d03-6404-4ee8-871e-6b4893b19f2a-768.webp",
+    "width": 768,
+    "height": 576,
+    "srcSet": "/images/home/888e9d03-6404-4ee8-871e-6b4893b19f2a-480.webp 480w, /images/home/888e9d03-6404-4ee8-871e-6b4893b19f2a-768.webp 768w"
+  },
+  "/icons/briefcase.png": {
+    "src": "/images/home/briefcase-96.webp",
+    "width": 96,
+    "height": 96,
+    "srcSet": null
+  },
+  "/icons/computer.png": {
+    "src": "/images/home/computer-96.webp",
+    "width": 96,
+    "height": 96,
+    "srcSet": null
+  },
+  "/icons/cashflow.png": {
+    "src": "/images/home/cashflow-96.webp",
+    "width": 96,
+    "height": 96,
+    "srcSet": null
+  },
+  "/icons/compass.png": {
+    "src": "/images/home/compass-96.webp",
+    "width": 96,
+    "height": 96,
+    "srcSet": null
+  },
+  "/icons/heart.png": {
+    "src": "/images/home/heart-96.webp",
+    "width": 96,
+    "height": 96,
+    "srcSet": null
+  },
+  "/icons/people.png": {
+    "src": "/images/home/people-96.webp",
+    "width": 96,
+    "height": 96,
+    "srcSet": null
+  },
+  "/icons/globe.png": {
+    "src": "/images/home/globe-96.webp",
+    "width": 96,
+    "height": 96,
+    "srcSet": null
+  },
+  "/icons/esg.png": {
+    "src": "/images/home/esg-96.webp",
+    "width": 96,
+    "height": 96,
+    "srcSet": null
+  },
+  "/uploads/d94f1f3b-e519-4e70-ac5b-aa9ce953e580.png": {
+    "src": "/images/home/d94f1f3b-e519-4e70-ac5b-aa9ce953e580-720.webp",
+    "width": 720,
+    "height": 494,
+    "srcSet": "/images/home/d94f1f3b-e519-4e70-ac5b-aa9ce953e580-480.webp 480w, /images/home/d94f1f3b-e519-4e70-ac5b-aa9ce953e580-720.webp 720w"
+  }
+}

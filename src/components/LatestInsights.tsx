@@ -1,6 +1,6 @@
+import HomeImage from "@/components/HomeImage";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 
 const insights = [
@@ -45,15 +45,7 @@ export default function LatestInsights() {
             <Link to="/perspectives-mondiales" onClick={() => window.scrollTo(0, 0)}>{t('latestInsights.button')}</Link>
           </Button>
           
-          {/* Navigation Controls */}
-          <div className="flex gap-2 absolute bottom-0 left-0 lg:relative lg:bottom-auto lg:left-auto pt-4 cursor-pointer">
-            <Button variant="ghost" size="icon" className="text-nexia-primary hover:text-nexia-secondary p-0 h-auto w-auto hover:bg-transparent">
-              <ChevronLeft className="h-8 w-8 lg:h-11 lg:w-11" />
-            </Button>
-            <Button variant="ghost" size="icon" className="text-nexia-primary hover:text-nexia-secondary p-0 h-auto w-auto hover:bg-transparent">
-              <ChevronRight className="h-8 w-8 lg:h-11 lg:w-11" />
-            </Button>
-          </div>
+
         </div>
 
         {/* Right Columns - Insights */}
@@ -65,13 +57,13 @@ export default function LatestInsights() {
               onClick={() => window.open(insight.source, '_blank')}
             >
               <div className="overflow-hidden mb-3 lg:mb-5">
-                <img
+                <HomeImage sizes="(min-width: 768px) 33vw, 100vw"
                   src={insight.image}
                   alt={`Insight ${index + 1}`}
                   className="nexia-card-rounded w-full h-[250px] md:h-[300px] lg:h-[350px] object-cover group-hover:scale-105 transition-transform duration-300"
                 />
               </div>
-              <h4 className="bolder text-nexia-primary font-poppins mb-2 leading-tight group-hover:text-nexia-secondary transition-colors duration-200 line-clamp-2 text-sm md:text-base lg:text-lg">
+              <h4 className="bolder text-nexia-primary font-poppins mb-2 leading-tight group-hover:underline transition-colors duration-200 line-clamp-2 text-sm md:text-base lg:text-lg">
                 {insight.title}
               </h4>
               <p className="text-nexia-primary font-poppins text-sm md:text-base lg:text-lg">

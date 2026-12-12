@@ -1,3 +1,4 @@
+import HomeImage from "@/components/HomeImage";
 import { ExternalLink } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
@@ -98,7 +99,7 @@ export default function ServiceTabs() {
             className="group relative overflow-hidden rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 block"
           >
             <div className="relative h-48 sm:h-56 md:h-64 lg:h-72">
-              <img
+              <HomeImage sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
                 src={domain.image}
                 alt={domain.title}
                 className="w-full h-full object-cover"

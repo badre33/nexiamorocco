@@ -26,6 +26,11 @@ const routes = Object.fromEntries(Object.entries(routeConfig).filter(([path]) =>
   const article = articleData[path.slice(articlePrefix.length)];
   return !article?.isoDate || article.isoDate <= buildDate;
 }));
+const homeImages = JSON.parse(await readFile(join(projectRoot, "src/data/homeImages.json"), "utf8"));
+const stylesheet = template.match(/<link rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/g)
+  ?.find(link => link.includes('href="/assets/'));
+const stylesheetPath = stylesheet?.match(/href="([^"]+)"/)?.[1];
+const homeStyles = stylesheetPath ? await readFile(join(distRoot, stylesheetPath.slice(1)), "utf8") : null;
 const siteUrl = "https://nexiamorocco.com";
 const serviceModule = await loadData("src/data/servicePages.ts");
 const servicePages = serviceModule.servicePages;
@@ -179,6 +184,12 @@ function renderRoute(path, seo) {
     .replace(/<link\s+rel=["']canonical["'][^>]*>/i, `<link rel="canonical" href="${canonical}" />`)
     .replace(/<link\s+rel=["']alternate["'][^>]*hreflang=["']fr["'][^>]*>/i, `<link rel="alternate" hreflang="fr" href="${frenchUrl}" />${englishLink}`)
     .replace(/<link\s+rel=["']alternate["'][^>]*hreflang=["']x-default["'][^>]*>/i, `<link rel="alternate" hreflang="x-default" href="${frenchUrl}" />`);
+
+  if (path === "/") {
+    const heroImage = homeImages["/uploads/622c05eb-5be8-4d65-8337-8b1100601dbb.png"];
+    html = html.replace("<head>", `<head>\n    <link rel="preload" as="image" media="(min-width: 640px)" imagesrcset="${heroImage.srcSet}" imagesizes="100vw" fetchpriority="high" />\n    <link rel="preload" as="image" media="(max-width: 639px)" imagesrcset="${heroImage.mobileSrcSet}" imagesizes="100vw" fetchpriority="high" />`);
+    if (stylesheet && homeStyles) html = html.replace(stylesheet, () => `<style>${homeStyles}</style>`);
+  }
 
   html = replaceMeta(html, 'name="description"', seo.description);
   html = replaceMeta(html, 'name="robots"', seo.robots);

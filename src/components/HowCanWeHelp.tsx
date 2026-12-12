@@ -1,3 +1,4 @@
+import HomeImage from "@/components/HomeImage";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
@@ -10,7 +11,7 @@ export default function HowCanWeHelp() {
       <div className="h-full flex flex-col lg:flex-row gap-0">
         {/* Image Column */}
         <div className="flex-1 h-[300px] lg:h-full">
-          <img
+          <HomeImage
             src="/uploads/d94f1f3b-e519-4e70-ac5b-aa9ce953e580.png"
             alt="How we can help you"
             className="w-full h-full object-cover"
@@ -29,12 +30,12 @@ export default function HowCanWeHelp() {
             <Button asChild className="nexia-button-primary font-poppins font-medium px-6 md:px-10">
               <Link to="/contact" data-tracking-location="how_can_we_help">{t('help.button')}</Link>
             </Button>
-            <p className="text-nexia-primary/90 font-poppins text-sm md:text-base pt-2">
-              <a href="/expertise-comptable-audit-casablanca" className="underline hover:text-white transition-colors">
+            <p className="text-nexia-primary font-poppins text-sm md:text-base pt-2">
+              <a href="/expertise-comptable-audit-casablanca" className="underline hover:decoration-2 transition-colors">
                 Expertise comptable &amp; audit à Casablanca
               </a>
               {" · "}
-              <a href="/creer-societe-maroc" className="underline hover:text-white transition-colors">
+              <a href="/creer-societe-maroc" className="underline hover:decoration-2 transition-colors">
                 Créer une société au Maroc
               </a>
             </p>

@@ -1,3 +1,4 @@
+import HomeImage from "@/components/HomeImage";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
@@ -47,9 +48,9 @@ export default function RealHomeHero() {
     <section className="nexia-hero relative w-full flex">
       {/* Background Image */}
       <div className="absolute inset-0">
-        <img
+        <HomeImage priority sizes="100vw"
           src="/uploads/622c05eb-5be8-4d65-8337-8b1100601dbb.png"
-          alt="Nexia professional background"
+          alt=""
           className="w-full h-full object-cover"
         />
       </div>
@@ -78,6 +79,7 @@ export default function RealHomeHero() {
               <Button 
                 variant="ghost" 
                 size="icon" 
+                aria-label={t("hero.previousSlide")}
                 onClick={prevSlide}
                 className="text-nexia-primary hover:text-nexia-secondary p-0 h-auto w-auto hover:bg-transparent"
               >
@@ -86,6 +88,7 @@ export default function RealHomeHero() {
               <Button 
                 variant="ghost" 
                 size="icon" 
+                aria-label={t("hero.nextSlide")}
                 onClick={nextSlide}
                 className="text-nexia-primary hover:text-nexia-secondary p-0 h-auto w-auto hover:bg-transparent"
               >

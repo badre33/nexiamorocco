@@ -1,3 +1,4 @@
+import HomeImage from "@/components/HomeImage";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { Calendar, Clock, User, ArrowRight } from "lucide-react";
@@ -23,7 +24,7 @@ export default function HomeFeaturedInsight() {
         <div className="bg-white rounded-lg shadow-lg overflow-hidden">
           <div className="flex flex-col md:flex-row">
             <div className="md:w-1/2">
-              <img
+              <HomeImage
                 src="/uploads/cef4902e-b1e7-4925-9e79-9a625447ce65.png"
                 alt="Le coût des médicaments au Maroc"
                 className="w-full h-48 sm:h-56 md:h-full object-cover"
@@ -32,7 +33,7 @@ export default function HomeFeaturedInsight() {
             </div>
             <div className="md:w-1/2 p-4 sm:p-6 lg:p-8">
               <div className="flex items-center gap-4 mb-4">
-                <span className="bg-nexia-secondary text-white px-3 py-1 rounded-full text-sm font-medium">
+                <span className="bg-nexia-secondary text-nexia-primary px-3 py-1 rounded-full text-sm font-medium">
                   Santé publique
                 </span>
                 <span className="bg-nexia-primary/10 text-nexia-primary px-3 py-1 rounded-full text-sm font-medium">

@@ -1,3 +1,4 @@
+import HomeImage from "@/components/HomeImage";
 import { Link } from "react-router-dom";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 
@@ -8,7 +9,7 @@ export default function HomeAboutUs() {
     <section className="nexia-section-padding bg-white relative overflow-hidden rounded-2xl">
       {/* Background Image pour toute la section */}
       <div className="absolute inset-0">
-        <img 
+        <HomeImage
           src="/uploads/c6eaa709-a9e2-42bc-8d20-36f8616c4e6e.png" 
           alt="Chefchaouen, Morocco" 
           className="w-full h-full object-cover"
@@ -27,7 +28,7 @@ export default function HomeAboutUs() {
           </p>
           <Link
             to="/a-propos"
-            className="inline-flex items-center text-nexia-primary font-poppins font-medium text-lg hover:text-nexia-secondary transition-colors duration-300 group bg-white/90 p-3 rounded-lg w-fit"
+            className="inline-flex items-center text-nexia-primary font-poppins font-medium text-lg hover:underline transition-colors duration-300 group bg-white/90 p-3 rounded-lg w-fit"
           >
             {t('about.link')}
             <svg 

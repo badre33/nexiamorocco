@@ -1,3 +1,4 @@
+import HomeImage from "@/components/HomeImage";
 import routes from "@/seo/routes.json";
 import { Linkedin } from "lucide-react";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
@@ -14,24 +15,24 @@ export default function Footer() {
   const footerLinks = getFooterLinks(t);
   
   return (
-    <footer className="bg-nexia-secondary text-white py-16" data-tracking-section="footer">
+    <footer className="bg-nexia-secondary text-nexia-primary py-16" data-tracking-section="footer">
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Logo + tagline (style nexia.com officiel : logo + 'Audit. Tax. Advisory.') */}
         <div className="mb-12 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-          <img
+          <HomeImage
             src="/nexia-morocco-logo.png"
             alt="Nexia Morocco"
-            className="h-20 md:h-24 lg:h-28 w-auto brightness-0 invert"
+            className="h-20 md:h-24 lg:h-28 w-auto "
           />
           <div className="hidden md:block w-px h-12 bg-white/30" aria-hidden />
-          <p className="text-xl md:text-2xl font-poppins font-medium text-white">
+          <p className="text-xl md:text-2xl font-poppins font-medium text-nexia-primary">
             {t('footer.tagline')}
           </p>
         </div>
 
         {/* Disclaimer */}
         <div className="mb-12">
-          <p className="text-white/90 leading-relaxed max-w-4xl font-poppins">
+          <p className="text-nexia-primary leading-relaxed max-w-4xl font-poppins">
             {t('footer.description')}
           </p>
         </div>
@@ -40,40 +41,40 @@ export default function Footer() {
         <div className="mb-10 border-t border-white/20 pt-8">
           <h3 className="text-lg font-semibold font-poppins mb-3">Nos expertises</h3>
           <nav className="flex flex-wrap gap-x-6 gap-y-2">
-            <a href="/accompagnement-entreprises-maroc" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/accompagnement-entreprises-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Accompagnement des entreprises au Maroc
             </a>
-            <a href="/s-implanter-au-maroc" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/s-implanter-au-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
               S’implanter au Maroc
             </a>
-            <a href="/investir-acquerir-entreprise-maroc" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/investir-acquerir-entreprise-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Investir ou acquérir au Maroc
             </a>
-            <a href="/expertise-comptable-audit-casablanca" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/expertise-comptable-audit-casablanca" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Expertise comptable &amp; audit à Casablanca
             </a>
-            <a href="/commissaire-aux-comptes-maroc" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/commissaire-aux-comptes-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Commissaire aux comptes au Maroc
             </a>
-            <a href="/honoraires-expert-comptable-casablanca" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/honoraires-expert-comptable-casablanca" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Honoraires d'expert-comptable
             </a>
-            <a href="/externalisation-paie-casablanca" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/externalisation-paie-casablanca" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Externalisation de la paie
             </a>
-            <a href="/conseil-fiscal-maroc" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/conseil-fiscal-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Conseil fiscal au Maroc
             </a>
-            <a href="/due-diligence-maroc" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/due-diligence-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Due diligence au Maroc
             </a>
-            <a href="/implantation-filiale-maroc" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/implantation-filiale-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Implantation de filiale
             </a>
-            <a href="/creer-societe-maroc" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/creer-societe-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Créer une société au Maroc
             </a>
-            <a href="/domaines-expertise" className="text-white/90 hover:text-nexia-primary transition-colors font-poppins">
+            <a href="/domaines-expertise" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Nos domaines d'expertise
             </a>
           </nav>
@@ -83,16 +84,16 @@ export default function Footer() {
         <div className="mb-12 grid grid-cols-1 md:grid-cols-2 gap-8 border-t border-white/20 pt-8">
           <address className="not-italic">
             <h3 className="text-lg font-semibold font-poppins mb-2">Cabinet d'expertise comptable, Casablanca</h3>
-            <p className="text-white/90 font-poppins text-sm leading-relaxed">
+            <p className="text-nexia-primary font-poppins text-sm leading-relaxed">
               Beauséjour Lot Amina Rue Madiak Toudgha n°43 Hay Essalam Casablanca Maroc<br />
-              <a href="tel:+212522364377" className="hover:text-nexia-primary transition-colors">+212 5 22 36 43 77</a>
+              <a href="tel:+212522364377" className="hover:underline transition-colors">+212 5 22 36 43 77</a>
             </p>
           </address>
           <address className="not-italic">
             <h3 className="text-lg font-semibold font-poppins mb-2"><a href="/bureau-tanger/">Bureau de Tanger</a></h3>
-            <p className="text-white/90 font-poppins text-sm leading-relaxed">
+            <p className="text-nexia-primary font-poppins text-sm leading-relaxed">
               {routes["/bureau-tanger"].officeAddress.streetAddress}, {routes["/bureau-tanger"].officeAddress.addressLocality}<br />
-              <a href={`tel:${routes["/bureau-tanger"].officePhone.number}`} className="hover:text-nexia-primary transition-colors">
+              <a href={`tel:${routes["/bureau-tanger"].officePhone.number}`} className="hover:underline transition-colors">
                 {routes["/bureau-tanger"].officePhone.label}
               </a>
             </p>
@@ -110,7 +111,7 @@ export default function Footer() {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-white/90 hover:text-nexia-primary transition-colors duration-200 font-poppins"
+                  className="text-nexia-primary hover:underline transition-colors duration-200 font-poppins"
                 >
                   {link.text}
                 </a>
@@ -125,7 +126,7 @@ export default function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Suivre Nexia Morocco sur LinkedIn"
-              className="w-14 h-14 md:w-16 md:h-16 bg-white/15 hover:bg-nexia-primary rounded-full flex items-center justify-center transition-colors duration-200"
+              className="w-14 h-14 md:w-16 md:h-16 bg-white/30 hover:bg-white/70 rounded-full flex items-center justify-center transition-colors duration-200"
             >
               <Linkedin className="h-7 w-7 md:h-8 md:w-8" />
             </a>
@@ -135,7 +136,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               data-tracking-location="footer"
               aria-label="Contacter Nexia Morocco sur WhatsApp"
-              className="w-14 h-14 md:w-16 md:h-16 bg-green-500 hover:bg-green-600 rounded-full flex items-center justify-center transition-colors duration-200 group"
+              className="w-14 h-14 md:w-16 md:h-16 bg-green-700 hover:bg-green-800 rounded-full flex items-center justify-center transition-colors duration-200 group"
               title="Contact us on WhatsApp"
             >
               <svg className="h-7 w-7 md:h-8 md:w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
@@ -147,10 +148,10 @@ export default function Footer() {
 
         {/* Legal name + Copyright */}
         <div className="mt-12 pt-8 border-t border-white/30 text-center space-y-1">
-          <p className="text-white text-sm font-medium font-poppins">
+          <p className="text-nexia-primary text-sm font-medium font-poppins">
             {t('footer.legalName')}
           </p>
-          <p className="text-white/80 text-sm font-poppins">
+          <p className="text-nexia-primary text-sm font-poppins">
             {t('footer.copyright')}
           </p>
         </div>

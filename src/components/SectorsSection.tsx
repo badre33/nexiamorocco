@@ -1,3 +1,4 @@
+import HomeImage from "@/components/HomeImage";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 
 /**
@@ -31,7 +32,7 @@ export default function SectorsSection() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         <div className="flex flex-col md:flex-row md:items-end md:justify-between mb-12 gap-6">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-nexia-secondary mb-3 font-poppins">
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-nexia-primary mb-3 font-poppins">
               {t('sectors.eyebrow')}
             </p>
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-nexia-primary font-poppins leading-tight">
@@ -50,7 +51,7 @@ export default function SectorsSection() {
               className="group bg-white border border-nexia-primary/10 rounded-2xl p-6 md:p-8 hover:border-nexia-secondary hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
             >
               <div className="w-12 h-12 md:w-14 md:h-14 mb-4 rounded-xl bg-nexia-secondary/10 flex items-center justify-center group-hover:bg-nexia-secondary/20 transition-colors">
-                <img
+                <HomeImage
                   src={sector.iconSrc}
                   alt=""
                   className="w-7 h-7 md:w-8 md:h-8 object-contain"

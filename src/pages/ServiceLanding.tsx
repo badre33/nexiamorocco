@@ -36,7 +36,7 @@ export default function ServiceLanding() {
 
   const contactParams = new URLSearchParams({ service: page.serviceValue, source: page.slug });
   if (page.clientProfile) contactParams.set("profile", page.clientProfile);
-  const contactUrl = `/contact?${contactParams.toString()}`;
+  const contactUrl = `/contact?${contactParams.toString()}#formulaire-contact`;
 
   return (
     <div className="min-h-screen bg-white">

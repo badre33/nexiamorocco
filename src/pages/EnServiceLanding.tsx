@@ -34,9 +34,9 @@ export default function EnServiceLanding() {
 
   if (!page) return <NotFound />;
 
-  const contactParams = new URLSearchParams({ service: page.serviceValue, source: `en-${page.slug}` });
+  const contactParams = new URLSearchParams({ service: page.serviceValue, source: `en-${page.slug}`, lang: "en" });
   if (page.clientProfile) contactParams.set("profile", page.clientProfile);
-  const contactUrl = `/contact?${contactParams.toString()}`;
+  const contactUrl = `/contact?${contactParams.toString()}#formulaire-contact`;
 
   return (
     <div className="min-h-screen bg-white">

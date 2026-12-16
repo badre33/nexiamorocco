@@ -11,6 +11,7 @@ type LeadPayload = {
   service?: string;
   clientProfile?: string;
   projectStage?: string;
+  discoverySource: string;
   message: string;
 };
 
@@ -83,6 +84,7 @@ export default async (request: Request) => {
     service: text(input.service, 80),
     clientProfile: text(input.clientProfile, 80),
     projectStage: text(input.projectStage, 80),
+    discoverySource: text(input.discoverySource, 120),
     message: text(input.message, 4000),
   };
   const notes = text(input.notes, 4000);
@@ -108,6 +110,7 @@ export default async (request: Request) => {
       service: lead.service || "",
       client_profile: lead.clientProfile || "",
       project_stage: lead.projectStage || "",
+      discovery_source: lead.discoverySource,
       message: lead.message,
       notes,
     });
@@ -140,6 +143,7 @@ export default async (request: Request) => {
       <p><strong>Service :</strong> ${escapeHtml(lead.service || "À qualifier")}</p>
       <p><strong>Profil :</strong> ${escapeHtml(lead.clientProfile || "À qualifier")}</p>
       <p><strong>Avancement :</strong> ${escapeHtml(lead.projectStage || "À qualifier")}</p>
+      ${lead.discoverySource ? `<p><strong>Comment avez-vous connu Nexia ?</strong> ${escapeHtml(lead.discoverySource)}</p>` : ""}
       <p><strong>Message :</strong></p>
       <p>${escapeHtml(lead.message).replaceAll("\n", "<br>")}</p>
       <p><a href="https://nexiamorocco.com/admin/contacts/">Ouvrir le back-office</a></p>

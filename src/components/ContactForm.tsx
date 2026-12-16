@@ -238,6 +238,7 @@ export default function ContactForm() {
     service: "",
     clientProfile: "",
     projectStage: "",
+    discoverySource: "",
     message: "",
     website: ""
   });
@@ -327,6 +328,7 @@ export default function ContactForm() {
       service: formData.service,
       clientProfile: formData.clientProfile,
       projectStage: formData.projectStage,
+      discoverySource: formData.discoverySource,
       message: formData.message,
       notes: serializeLeadAttribution({
         client_profile: formData.clientProfile || "non_precise",
@@ -391,6 +393,7 @@ export default function ContactForm() {
       service: "",
       clientProfile: "",
       projectStage: "",
+      discoverySource: "",
       message: "",
       website: ""
     });
@@ -648,6 +651,20 @@ export default function ContactForm() {
                 placeholder={t('contactForm.yourMessage')}
               />
               {errors.message && <p className="text-red-500 text-sm font-medium">{errors.message}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="discoverySource" className="text-sm font-semibold text-gray-700">
+                {t("contactForm.discoverySource")}
+              </Label>
+              <Input
+                id="discoverySource"
+                name="discoverySource"
+                value={formData.discoverySource}
+                onChange={handleChange}
+                maxLength={120}
+                placeholder={t("contactForm.discoverySourcePlaceholder")}
+              />
             </div>
 
             {/* Submit Button */}

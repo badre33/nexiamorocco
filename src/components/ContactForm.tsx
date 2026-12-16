@@ -452,7 +452,7 @@ export default function ContactForm() {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8 md:mb-12">
-          <h2 id="formulaire-contact" ref={formHeading} tabIndex={-1} className="scroll-mt-6 text-2xl md:text-3xl lg:text-4xl font-bold text-nexia-primary mb-4">
+          <h2 id="formulaire-contact" ref={formHeading} tabIndex={-1} className="scroll-mt-6 focus:outline-none text-2xl md:text-3xl lg:text-4xl font-bold text-nexia-primary mb-4">
             {t('contactForm.title')}
           </h2>
           <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">

@@ -2,6 +2,7 @@ import HomeImage from "@/components/HomeImage";
 import routes from "@/seo/routes.json";
 import { Linkedin } from "lucide-react";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
+import { ClarityPreferencesButton } from "@/components/ClarityNavigation";
 
 const getFooterLinks = (t: (key: string) => string) => [
   { text: t('footer.disclaimer'), url: "https://nexia.com/member-firm-disclaimer/" },
@@ -116,6 +117,7 @@ export default function Footer() {
                   {link.text}
                 </a>
               ))}
+              <ClarityPreferencesButton />
             </div>
           </div>
 

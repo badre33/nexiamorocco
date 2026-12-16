@@ -41,14 +41,21 @@ function isAllowedOrigin(request: Request) {
 }
 
 async function sendEmail(apiKey: string, payload: Record<string, unknown>) {
-  return fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) console.error("[notify-lead] notification refusée", response.status);
+    return response.ok;
+  } catch (error) {
+    console.error("[notify-lead] service de notification inaccessible", error);
+    return false;
+  }
 }
 
 export default async (request: Request) => {
@@ -119,7 +126,7 @@ export default async (request: Request) => {
   }
 
   const fullName = `${lead.firstName} ${lead.lastName}`;
-  const internal = await sendEmail(apiKey, {
+  const notified = await sendEmail(apiKey, {
     from,
     to: [recipient],
     subject: `Nouveau lead Nexia Morocco — ${lead.service || "Besoin à qualifier"}`,
@@ -139,13 +146,13 @@ export default async (request: Request) => {
     `,
   });
 
-  if (!internal.ok && !stored) {
+  if (!notified && !stored) {
     return Response.json({ error: "Notification provider rejected the request" }, { status: 502 });
   }
 
   let autoReplySent = false;
   if (lead.email && Netlify.env.get("LEAD_AUTOREPLY_ENABLED") === "true") {
-    const reply = await sendEmail(apiKey, {
+    autoReplySent = await sendEmail(apiKey, {
       from,
       to: [lead.email],
       subject: "Nous avons bien reçu votre demande — Nexia Morocco",
@@ -155,10 +162,9 @@ export default async (request: Request) => {
         <p>Cordialement,<br>L’équipe Nexia Morocco</p>
       `,
     });
-    autoReplySent = reply.ok;
   }
 
-  return Response.json({ stored, notified: internal.ok, autoReplySent });
+  return Response.json({ stored, notified, autoReplySent });
 };
 
 export const config = {

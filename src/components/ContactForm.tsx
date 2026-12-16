@@ -312,9 +312,8 @@ export default function ContactForm() {
     }
 
     setIsSubmitting(true);
-    trackEvent("form_submit", {
+    trackEvent("contact_form_submit_attempt", {
       form_name: "contact",
-      status: "attempt",
       service: formData.service || "non_precise",
     });
 
@@ -342,10 +341,18 @@ export default function ContactForm() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(notificationPayload),
       });
-      submitOk = response.ok;
-      trackEvent(response.ok ? 'lead_notification_sent' : 'lead_notification_error', {
-        notification_channel: 'email',
-      });
+      if (response.ok) {
+        const result = await response.json();
+        const stored = result?.stored === true;
+        const notified = result?.notified === true;
+        submitOk = stored || notified;
+        trackEvent(notified ? "lead_notification_sent" : "lead_notification_error", {
+          notification_channel: "email",
+          lead_stored: stored,
+        });
+      } else {
+        trackEvent("lead_notification_error", { notification_channel: "email" });
+      }
     } catch {
       trackEvent('lead_notification_error', { notification_channel: 'email' });
     }
@@ -365,11 +372,6 @@ export default function ContactForm() {
       return;
     }
 
-    trackEvent("form_submit", {
-      form_name: "contact",
-      status: "success",
-      service: formData.service || "non_precise",
-    });
     trackGenerateLead(formData.service);
 
     toast({
@@ -417,10 +419,11 @@ export default function ContactForm() {
             onFocus={() => {
               if (!hasStartedForm.current) {
                 hasStartedForm.current = true;
-                trackEvent("form_start", { form_name: "contact" });
+                trackEvent("contact_form_start", { form_name: "contact" });
               }
             }}
             className="space-y-6"
+            data-clarity-mask
           >
             <div className="sr-only" aria-hidden="true">
               <Label htmlFor="website">Site web</Label>

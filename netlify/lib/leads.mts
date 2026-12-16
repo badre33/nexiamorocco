@@ -22,8 +22,8 @@ export type StoredLead = {
 
 export const leadsStore = () => getStore({ name: "leads", consistency: "strong" });
 
-export async function saveLead(lead: StoredLead) {
-  await leadsStore().setJSON(lead.id, lead);
+export async function saveLead(lead: StoredLead, options?: { onlyIfNew: boolean }) {
+  await leadsStore().setJSON(lead.id, lead, options);
 }
 
 export async function listLeads(): Promise<StoredLead[]> {

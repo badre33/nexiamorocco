@@ -338,25 +338,38 @@ export default function ContactForm() {
 
     let submitOk = false;
     try {
-      const response = await fetch('/api/notify-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(notificationPayload),
-      });
-      if (response.ok) {
-        const result = await response.json();
-        const stored = result?.stored === true;
-        const notified = result?.notified === true;
-        submitOk = stored || notified;
-        trackEvent(notified ? "lead_notification_sent" : "lead_notification_error", {
-          notification_channel: "email",
-          lead_stored: stored,
+      if (import.meta.env.VITE_NETLIFY_CONTACT_FORM === "true") {
+        const body = new URLSearchParams({
+          ...notificationPayload,
+          "form-name": "contact-nexia",
+          nexiaRequestId: crypto.randomUUID(),
+          website: formData.website,
         });
+        const response = await fetch("/__forms.html", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+        });
+        submitOk = response.ok;
       } else {
-        trackEvent("lead_notification_error", { notification_channel: "email" });
+        const response = await fetch("/api/notify-lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(notificationPayload),
+        });
+        if (response.ok) {
+          const result = await response.json();
+          const stored = result?.stored === true;
+          const notified = result?.notified === true;
+          submitOk = stored || notified;
+          trackEvent(notified ? "lead_notification_sent" : "lead_notification_error", {
+            notification_channel: "email",
+            lead_stored: stored,
+          });
+        }
       }
     } catch {
-      trackEvent('lead_notification_error', { notification_channel: 'email' });
+      // The same form error is shown for rejected requests and network failures.
     }
 
     if (!submitOk) {

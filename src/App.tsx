@@ -5,6 +5,7 @@ import { LanguageProvider } from "@/contexts/LanguageContext";
 import AdminRoute from "@/components/auth/AdminRoute";
 import SeoManager from "@/components/SeoManager";
 import ConversionTracker from "@/components/ConversionTracker";
+import ClarityNavigation from "@/components/ClarityNavigation";
 import Index from "./pages/Index";
 
 // Public pages
@@ -36,6 +37,7 @@ const App = () => (
     <BrowserRouter>
       <SeoManager />
       <ConversionTracker />
+      <ClarityNavigation>
       <Suspense fallback={<div role="status" aria-live="polite" className="min-h-screen" />}>
         <Routes>
           {/* Public site */}
@@ -67,6 +69,7 @@ const App = () => (
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>
+      </ClarityNavigation>
     </BrowserRouter>
   </LanguageProvider>
 );

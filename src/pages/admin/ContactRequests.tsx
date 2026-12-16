@@ -165,6 +165,11 @@ export default function ContactRequests() {
                     Avancement&nbsp;: <strong className="text-gray-900">{selected.project_stage}</strong>
                   </p>
                 )}
+                {selected.discovery_source && (
+                  <p className="text-xs">
+                    Comment avez-vous connu Nexia ? <strong className="text-gray-900">{selected.discovery_source}</strong>
+                  </p>
+                )}
               </div>
               <div className="bg-gray-50 rounded-lg p-3 text-sm text-gray-800 whitespace-pre-wrap mb-4">
                 {selected.message}

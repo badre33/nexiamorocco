@@ -13,6 +13,7 @@ export interface Lead {
   service: string;
   client_profile: string;
   project_stage: string;
+  discovery_source?: string;
   message: string;
   notes: string;
 }

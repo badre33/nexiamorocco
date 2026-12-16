@@ -238,6 +238,7 @@ export default function ContactForm() {
     service: "",
     clientProfile: "",
     projectStage: "",
+    discoverySource: "",
     message: "",
     website: ""
   });
@@ -312,9 +313,8 @@ export default function ContactForm() {
     }
 
     setIsSubmitting(true);
-    trackEvent("form_submit", {
+    trackEvent("contact_form_submit_attempt", {
       form_name: "contact",
-      status: "attempt",
       service: formData.service || "non_precise",
     });
 
@@ -328,6 +328,7 @@ export default function ContactForm() {
       service: formData.service,
       clientProfile: formData.clientProfile,
       projectStage: formData.projectStage,
+      discoverySource: formData.discoverySource,
       message: formData.message,
       notes: serializeLeadAttribution({
         client_profile: formData.clientProfile || "non_precise",
@@ -337,17 +338,38 @@ export default function ContactForm() {
 
     let submitOk = false;
     try {
-      const response = await fetch('/api/notify-lead', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(notificationPayload),
-      });
-      submitOk = response.ok;
-      trackEvent(response.ok ? 'lead_notification_sent' : 'lead_notification_error', {
-        notification_channel: 'email',
-      });
+      if (import.meta.env.VITE_NETLIFY_CONTACT_FORM === "true") {
+        const body = new URLSearchParams({
+          ...notificationPayload,
+          "form-name": "contact-nexia",
+          nexiaRequestId: crypto.randomUUID(),
+          website: formData.website,
+        });
+        const response = await fetch("/__forms.html", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body,
+        });
+        submitOk = response.ok;
+      } else {
+        const response = await fetch("/api/notify-lead", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(notificationPayload),
+        });
+        if (response.ok) {
+          const result = await response.json();
+          const stored = result?.stored === true;
+          const notified = result?.notified === true;
+          submitOk = stored || notified;
+          trackEvent(notified ? "lead_notification_sent" : "lead_notification_error", {
+            notification_channel: "email",
+            lead_stored: stored,
+          });
+        }
+      }
     } catch {
-      trackEvent('lead_notification_error', { notification_channel: 'email' });
+      // The same form error is shown for rejected requests and network failures.
     }
 
     if (!submitOk) {
@@ -365,11 +387,6 @@ export default function ContactForm() {
       return;
     }
 
-    trackEvent("form_submit", {
-      form_name: "contact",
-      status: "success",
-      service: formData.service || "non_precise",
-    });
     trackGenerateLead(formData.service);
 
     toast({
@@ -389,6 +406,7 @@ export default function ContactForm() {
       service: "",
       clientProfile: "",
       projectStage: "",
+      discoverySource: "",
       message: "",
       website: ""
     });
@@ -417,10 +435,11 @@ export default function ContactForm() {
             onFocus={() => {
               if (!hasStartedForm.current) {
                 hasStartedForm.current = true;
-                trackEvent("form_start", { form_name: "contact" });
+                trackEvent("contact_form_start", { form_name: "contact" });
               }
             }}
             className="space-y-6"
+            data-clarity-mask
           >
             <div className="sr-only" aria-hidden="true">
               <Label htmlFor="website">Site web</Label>
@@ -645,6 +664,20 @@ export default function ContactForm() {
                 placeholder={t('contactForm.yourMessage')}
               />
               {errors.message && <p className="text-red-500 text-sm font-medium">{errors.message}</p>}
+            </div>
+
+            <div className="space-y-2">
+              <Label htmlFor="discoverySource" className="text-sm font-semibold text-gray-700">
+                {t("contactForm.discoverySource")}
+              </Label>
+              <Input
+                id="discoverySource"
+                name="discoverySource"
+                value={formData.discoverySource}
+                onChange={handleChange}
+                maxLength={120}
+                placeholder={t("contactForm.discoverySourcePlaceholder")}
+              />
             </div>
 
             {/* Submit Button */}

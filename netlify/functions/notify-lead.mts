@@ -11,6 +11,7 @@ type LeadPayload = {
   service?: string;
   clientProfile?: string;
   projectStage?: string;
+  discoverySource: string;
   message: string;
 };
 
@@ -41,14 +42,21 @@ function isAllowedOrigin(request: Request) {
 }
 
 async function sendEmail(apiKey: string, payload: Record<string, unknown>) {
-  return fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${apiKey}`,
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify(payload),
-  });
+  try {
+    const response = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(payload),
+    });
+    if (!response.ok) console.error("[notify-lead] notification refusée", response.status);
+    return response.ok;
+  } catch (error) {
+    console.error("[notify-lead] service de notification inaccessible", error);
+    return false;
+  }
 }
 
 export default async (request: Request) => {
@@ -76,6 +84,7 @@ export default async (request: Request) => {
     service: text(input.service, 80),
     clientProfile: text(input.clientProfile, 80),
     projectStage: text(input.projectStage, 80),
+    discoverySource: text(input.discoverySource, 120),
     message: text(input.message, 4000),
   };
   const notes = text(input.notes, 4000);
@@ -101,6 +110,7 @@ export default async (request: Request) => {
       service: lead.service || "",
       client_profile: lead.clientProfile || "",
       project_stage: lead.projectStage || "",
+      discovery_source: lead.discoverySource,
       message: lead.message,
       notes,
     });
@@ -119,7 +129,7 @@ export default async (request: Request) => {
   }
 
   const fullName = `${lead.firstName} ${lead.lastName}`;
-  const internal = await sendEmail(apiKey, {
+  const notified = await sendEmail(apiKey, {
     from,
     to: [recipient],
     subject: `Nouveau lead Nexia Morocco — ${lead.service || "Besoin à qualifier"}`,
@@ -133,19 +143,20 @@ export default async (request: Request) => {
       <p><strong>Service :</strong> ${escapeHtml(lead.service || "À qualifier")}</p>
       <p><strong>Profil :</strong> ${escapeHtml(lead.clientProfile || "À qualifier")}</p>
       <p><strong>Avancement :</strong> ${escapeHtml(lead.projectStage || "À qualifier")}</p>
+      ${lead.discoverySource ? `<p><strong>Comment avez-vous connu Nexia ?</strong> ${escapeHtml(lead.discoverySource)}</p>` : ""}
       <p><strong>Message :</strong></p>
       <p>${escapeHtml(lead.message).replaceAll("\n", "<br>")}</p>
       <p><a href="https://nexiamorocco.com/admin/contacts/">Ouvrir le back-office</a></p>
     `,
   });
 
-  if (!internal.ok && !stored) {
+  if (!notified && !stored) {
     return Response.json({ error: "Notification provider rejected the request" }, { status: 502 });
   }
 
   let autoReplySent = false;
   if (lead.email && Netlify.env.get("LEAD_AUTOREPLY_ENABLED") === "true") {
-    const reply = await sendEmail(apiKey, {
+    autoReplySent = await sendEmail(apiKey, {
       from,
       to: [lead.email],
       subject: "Nous avons bien reçu votre demande — Nexia Morocco",
@@ -155,10 +166,9 @@ export default async (request: Request) => {
         <p>Cordialement,<br>L’équipe Nexia Morocco</p>
       `,
     });
-    autoReplySent = reply.ok;
   }
 
-  return Response.json({ stored, notified: internal.ok, autoReplySent });
+  return Response.json({ stored, notified, autoReplySent });
 };
 
 export const config = {

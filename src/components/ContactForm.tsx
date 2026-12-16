@@ -8,7 +8,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Mail, Phone, User, Building2, MessageSquare, Send, CheckCircle, ChevronDown } from "lucide-react";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 import { serializeLeadAttribution, trackEvent, trackGenerateLead } from "@/lib/analytics";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { translate } from "@/utils/translations";
+import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { useEffect } from "react";
 
 const countryCodes = [
@@ -220,11 +221,37 @@ const countryCodes = [
   { code: "+998", country: "Ouzbékistan", flag: "🇺🇿" }
 ];
 
+const serviceOptions = [
+  { value: "audit", fr: "Audit et assurance", en: "Audit and assurance" },
+  { value: "commissariat-aux-comptes", fr: "Commissariat aux comptes", en: "Statutory audit" },
+  { value: "expertise-comptable", fr: "Expertise comptable", en: "Accounting services" },
+  { value: "externalisation-comptable", fr: "Externalisation comptable", en: "Accounting outsourcing" },
+  { value: "conseil-fiscal", fr: "Conseil fiscal", en: "Tax advisory" },
+  { value: "prix-transfert", fr: "Prix de transfert", en: "Transfer pricing" },
+  { value: "conseil-juridique", fr: "Conseil juridique", en: "Legal advisory" },
+  { value: "creation-societe", fr: "Création de société", en: "Company formation" },
+  { value: "implantation-maroc", fr: "Implantation au Maroc", en: "Business establishment in Morocco" },
+  { value: "social-paie", fr: "Social et paie", en: "Payroll and employment" },
+  { value: "conseil-gestion", fr: "Conseil en gestion", en: "Management advisory" },
+  { value: "due-diligence", fr: "Due diligence", en: "Due diligence" },
+  { value: "corporate-finance", fr: "Corporate finance et transactions", en: "Corporate finance and transactions" },
+  { value: "evaluation", fr: "Évaluation d’entreprises", en: "Business valuation" },
+  { value: "restructuration", fr: "Restructuration", en: "Restructuring" },
+  { value: "consolidation", fr: "Consolidation", en: "Consolidation" },
+  { value: "ifrs", fr: "Normes IFRS", en: "IFRS standards" },
+  { value: "formation", fr: "Formation", en: "Training" },
+  { value: "autre", fr: "Autre", en: "Other" },
+];
+
 export default function ContactForm() {
-  const { t } = useSimpleLanguage();
+  const { language } = useSimpleLanguage();
   const { toast } = useToast();
   const navigate = useNavigate();
+  const { hash, key } = useLocation();
   const [searchParams] = useSearchParams();
+  const formLanguage = searchParams.get("lang") === "en" ? "en" : language;
+  const t = (name: string) => translate(formLanguage, name);
+  const formHeading = useRef<HTMLHeadingElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showCountryDropdown, setShowCountryDropdown] = useState(false);
   const hasStartedForm = useRef(false);
@@ -248,8 +275,7 @@ export default function ContactForm() {
   useEffect(() => {
     const requestedService = searchParams.get("service") || "";
     const requestedProfile = searchParams.get("profile") || "";
-    const allowedServices = new Set(["audit", "expertise-comptable", "conseil-fiscal", "conseil-juridique", "social-paie", "conseil-gestion", "due-diligence", "evaluation", "restructuration", "consolidation", "ifrs", "formation", "autre"]);
-    if (allowedServices.has(requestedService)) {
+    if (serviceOptions.some((service) => service.value === requestedService)) {
       setFormData((current) => ({ ...current, service: requestedService }));
     }
     const allowedProfiles = new Set(["entreprise-marocaine", "groupe-etranger", "investisseur", "autre"]);
@@ -257,6 +283,12 @@ export default function ContactForm() {
       setFormData((current) => ({ ...current, clientProfile: requestedProfile }));
     }
   }, [searchParams]);
+
+  useEffect(() => {
+    if (hash !== "#formulaire-contact") return;
+    formHeading.current?.focus({ preventScroll: true });
+    formHeading.current?.scrollIntoView({ block: "start" });
+  }, [hash, key]);
 
   const validateForm = () => {
     const newErrors: { [key: string]: string } = {};
@@ -416,11 +448,11 @@ export default function ContactForm() {
   };
 
   return (
-    <section className="py-12 md:py-16 lg:py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50">
+    <section lang={formLanguage} className="py-12 md:py-16 lg:py-20 bg-gradient-to-br from-gray-50 via-white to-gray-50">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="text-center mb-8 md:mb-12">
-          <h2 className="text-2xl md:text-3xl lg:text-4xl font-bold text-nexia-primary mb-4">
+          <h2 id="formulaire-contact" ref={formHeading} tabIndex={-1} className="scroll-mt-6 focus:outline-none text-2xl md:text-3xl lg:text-4xl font-bold text-nexia-primary mb-4">
             {t('contactForm.title')}
           </h2>
           <p className="text-base md:text-lg text-gray-600 max-w-2xl mx-auto leading-relaxed">
@@ -590,27 +622,19 @@ export default function ContactForm() {
               </div>
 
               <div className="space-y-2">
-                <Label className="text-sm font-semibold text-gray-700">
-                  Service souhaité
+                <Label htmlFor="contact-service" className="text-sm font-semibold text-gray-700">
+                  {t("contactForm.service")}
                 </Label>
                 <Select onValueChange={handleSelectChange} value={formData.service}>
-                  <SelectTrigger className="h-12 border-gray-300 focus:border-nexia-secondary hover:border-gray-400 transition-all duration-200 focus:ring-2 focus:ring-nexia-secondary/20">
-                    <SelectValue placeholder="Sélectionnez un service" />
+                  <SelectTrigger id="contact-service" className="h-12 border-gray-300 focus:border-nexia-secondary hover:border-gray-400 transition-all duration-200 focus:ring-2 focus:ring-nexia-secondary/20">
+                    <SelectValue placeholder={t("contactForm.selectService")} />
                   </SelectTrigger>
                   <SelectContent className="bg-white border border-gray-200 shadow-xl">
-                    <SelectItem value="audit" className="hover:bg-nexia-secondary/10">Audit et Assurance</SelectItem>
-                    <SelectItem value="expertise-comptable" className="hover:bg-nexia-secondary/10">Expertise Comptable</SelectItem>
-                    <SelectItem value="conseil-fiscal" className="hover:bg-nexia-secondary/10">Conseil Fiscal</SelectItem>
-                    <SelectItem value="conseil-juridique" className="hover:bg-nexia-secondary/10">Conseil Juridique</SelectItem>
-                    <SelectItem value="social-paie" className="hover:bg-nexia-secondary/10">Social et Paie</SelectItem>
-                    <SelectItem value="conseil-gestion" className="hover:bg-nexia-secondary/10">Conseil en Gestion</SelectItem>
-                    <SelectItem value="due-diligence" className="hover:bg-nexia-secondary/10">Due Diligence</SelectItem>
-                    <SelectItem value="evaluation" className="hover:bg-nexia-secondary/10">Évaluation d'Entreprises</SelectItem>
-                    <SelectItem value="restructuration" className="hover:bg-nexia-secondary/10">Restructuration</SelectItem>
-                    <SelectItem value="consolidation" className="hover:bg-nexia-secondary/10">Consolidation</SelectItem>
-                    <SelectItem value="ifrs" className="hover:bg-nexia-secondary/10">Normes IFRS</SelectItem>
-                    <SelectItem value="formation" className="hover:bg-nexia-secondary/10">Formation</SelectItem>
-                    <SelectItem value="autre" className="hover:bg-nexia-secondary/10">Autre</SelectItem>
+                    {serviceOptions.map((service) => (
+                      <SelectItem key={service.value} value={service.value} className="hover:bg-nexia-secondary/10">
+                        {service[formLanguage]}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </div>

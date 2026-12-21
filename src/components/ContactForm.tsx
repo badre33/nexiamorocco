@@ -221,27 +221,27 @@ const countryCodes = [
   { code: "+998", country: "Ouzbékistan", flag: "🇺🇿" }
 ];
 
-const serviceOptions = [
-  { value: "audit", fr: "Audit et assurance", en: "Audit and assurance" },
-  { value: "commissariat-aux-comptes", fr: "Commissariat aux comptes", en: "Statutory audit" },
-  { value: "expertise-comptable", fr: "Expertise comptable", en: "Accounting services" },
-  { value: "externalisation-comptable", fr: "Externalisation comptable", en: "Accounting outsourcing" },
-  { value: "conseil-fiscal", fr: "Conseil fiscal", en: "Tax advisory" },
-  { value: "prix-transfert", fr: "Prix de transfert", en: "Transfer pricing" },
-  { value: "conseil-juridique", fr: "Conseil juridique", en: "Legal advisory" },
-  { value: "creation-societe", fr: "Création de société", en: "Company formation" },
-  { value: "implantation-maroc", fr: "Implantation au Maroc", en: "Business establishment in Morocco" },
-  { value: "social-paie", fr: "Social et paie", en: "Payroll and employment" },
-  { value: "conseil-gestion", fr: "Conseil en gestion", en: "Management advisory" },
-  { value: "due-diligence", fr: "Due diligence", en: "Due diligence" },
-  { value: "corporate-finance", fr: "Corporate finance et transactions", en: "Corporate finance and transactions" },
-  { value: "evaluation", fr: "Évaluation d’entreprises", en: "Business valuation" },
-  { value: "restructuration", fr: "Restructuration", en: "Restructuring" },
-  { value: "consolidation", fr: "Consolidation", en: "Consolidation" },
-  { value: "ifrs", fr: "Normes IFRS", en: "IFRS standards" },
-  { value: "formation", fr: "Formation", en: "Training" },
-  { value: "autre", fr: "Autre", en: "Other" },
-];
+const allowedServices = new Set([
+  "audit",
+  "commissariat-aux-comptes",
+  "expertise-comptable",
+  "externalisation-comptable",
+  "conseil-fiscal",
+  "prix-transfert",
+  "conseil-juridique",
+  "creation-societe",
+  "implantation-maroc",
+  "social-paie",
+  "conseil-gestion",
+  "due-diligence",
+  "corporate-finance",
+  "evaluation",
+  "restructuration",
+  "consolidation",
+  "ifrs",
+  "formation",
+  "autre",
+]);
 
 export default function ContactForm() {
   const { language } = useSimpleLanguage();
@@ -250,6 +250,8 @@ export default function ContactForm() {
   const { hash, key } = useLocation();
   const [searchParams] = useSearchParams();
   const formLanguage = searchParams.get("lang") === "en" ? "en" : language;
+  const requestedService = searchParams.get("service") || "";
+  const service = allowedServices.has(requestedService) ? requestedService : "";
   const t = (name: string) => translate(formLanguage, name);
   const formHeading = useRef<HTMLHeadingElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -262,7 +264,6 @@ export default function ContactForm() {
     company: "",
     countryCode: "+212",
     phone: "",
-    service: "",
     clientProfile: "",
     projectStage: "",
     discoverySource: "",
@@ -273,11 +274,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
   useEffect(() => {
-    const requestedService = searchParams.get("service") || "";
     const requestedProfile = searchParams.get("profile") || "";
-    if (serviceOptions.some((service) => service.value === requestedService)) {
-      setFormData((current) => ({ ...current, service: requestedService }));
-    }
     const allowedProfiles = new Set(["entreprise-marocaine", "groupe-etranger", "investisseur", "autre"]);
     if (allowedProfiles.has(requestedProfile)) {
       setFormData((current) => ({ ...current, clientProfile: requestedProfile }));
@@ -317,14 +314,6 @@ export default function ContactForm() {
     }
   };
 
-  const handleSelectChange = (value: string) => {
-    setFormData(prev => ({ ...prev, service: value }));
-    trackEvent("service_interest", { service: value, interaction: "contact_form_selection" });
-    if (errors.service) {
-      setErrors(prev => ({ ...prev, service: "" }));
-    }
-  };
-
   const selectedCountry = countryCodes.find(c => c.code === formData.countryCode) || countryCodes.find(c => c.code === "+212");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -347,7 +336,7 @@ export default function ContactForm() {
     setIsSubmitting(true);
     trackEvent("contact_form_submit_attempt", {
       form_name: "contact",
-      service: formData.service || "non_precise",
+      service: service || "non_precise",
     });
 
     const notificationPayload = {
@@ -357,7 +346,7 @@ export default function ContactForm() {
       company: formData.company,
       countryCode: formData.countryCode,
       phone: formData.phone,
-      service: formData.service,
+      service,
       clientProfile: formData.clientProfile,
       projectStage: formData.projectStage,
       discoverySource: formData.discoverySource,
@@ -408,7 +397,7 @@ export default function ContactForm() {
       trackEvent("form_error", {
         form_name: "contact",
         error_type: "submission",
-        service: formData.service || "non_precise",
+        service: service || "non_precise",
       });
       toast({
         title: "Erreur",
@@ -419,14 +408,14 @@ export default function ContactForm() {
       return;
     }
 
-    trackGenerateLead(formData.service);
+    trackGenerateLead(service);
 
     toast({
       title: t('contactForm.success'),
       description: t('contactForm.successDesc'),
     });
 
-    window.sessionStorage.setItem('nexia_last_lead_service', formData.service || 'non_precise');
+    window.sessionStorage.setItem('nexia_last_lead_service', service || 'non_precise');
 
     setFormData({
       firstName: "",
@@ -435,7 +424,6 @@ export default function ContactForm() {
       company: "",
       countryCode: "+212",
       phone: "",
-      service: "",
       clientProfile: "",
       projectStage: "",
       discoverySource: "",
@@ -609,42 +597,22 @@ export default function ContactForm() {
               </div>
             </div>
 
-            {/* Company and Service */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              <div className="space-y-2">
-                <Label htmlFor="company" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-nexia-secondary" />
-                  {`${t('contactForm.company')} (${t('contactForm.optional')})`}
-                </Label>
-                <Input
-                  id="company"
-                  type="text"
-                  name="company"
-                  autoComplete="organization"
-                  value={formData.company}
-                  onChange={handleChange}
-                  className="h-12 border-gray-300 focus:border-nexia-secondary hover:border-gray-400 transition-all duration-200 focus:ring-2 focus:ring-nexia-secondary/20"
-                  placeholder={formLanguage === "en" ? "Company name" : "Nom de votre entreprise"}
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="contact-service" className="text-sm font-semibold text-gray-700">
-                  {t("contactForm.service")}
-                </Label>
-                <Select onValueChange={handleSelectChange} value={formData.service}>
-                  <SelectTrigger id="contact-service" className="h-12 border-gray-300 focus:border-nexia-secondary hover:border-gray-400 transition-all duration-200 focus:ring-2 focus:ring-nexia-secondary/20">
-                    <SelectValue placeholder={t("contactForm.selectService")} />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white border border-gray-200 shadow-xl">
-                    {serviceOptions.map((service) => (
-                      <SelectItem key={service.value} value={service.value} className="hover:bg-nexia-secondary/10">
-                        {service[formLanguage]}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
+            {/* Company */}
+            <div className="space-y-2">
+              <Label htmlFor="company" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-nexia-secondary" />
+                {`${t('contactForm.company')} (${t('contactForm.optional')})`}
+              </Label>
+              <Input
+                id="company"
+                type="text"
+                name="company"
+                autoComplete="organization"
+                value={formData.company}
+                onChange={handleChange}
+                className="h-12 border-gray-300 focus:border-nexia-secondary hover:border-gray-400 transition-all duration-200 focus:ring-2 focus:ring-nexia-secondary/20"
+                placeholder={formLanguage === "en" ? "Company name" : "Nom de votre entreprise"}
+              />
             </div>
 
             {/* Message */}

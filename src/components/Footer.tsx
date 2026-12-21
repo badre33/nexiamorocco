@@ -1,6 +1,5 @@
-import HomeImage from "@/components/HomeImage";
 import routes from "@/seo/routes.json";
-import { Linkedin } from "lucide-react";
+import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 import { ClarityPreferencesButton } from "@/components/ClarityNavigation";
 
@@ -20,10 +19,14 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto px-6 lg:px-8">
         {/* Logo + tagline (style nexia.com officiel : logo + 'Audit. Tax. Advisory.') */}
         <div className="mb-12 flex flex-col md:flex-row md:items-center gap-4 md:gap-8">
-          <HomeImage
-            src="/nexia-morocco-logo.png"
+          <img
+            src="/images/nexia-morocco-logo-white.svg"
             alt="Nexia Morocco"
-            className="h-20 md:h-24 lg:h-28 w-auto "
+            width={861}
+            height={252}
+            loading="lazy"
+            decoding="async"
+            className="w-[240px] max-w-full h-auto md:w-[280px] lg:w-[320px] object-contain"
           />
           <div className="hidden md:block w-px h-12 bg-white/30" aria-hidden />
           <p className="text-xl md:text-2xl font-poppins font-medium text-nexia-primary">
@@ -122,15 +125,33 @@ export default function Footer() {
           </div>
 
           {/* Social Icons and WhatsApp */}
-          <div className="flex space-x-4 lg:justify-end">
+          <div className="flex flex-wrap gap-3 lg:justify-end">
             <a
               href="https://www.linkedin.com/company/nexiamorocco/"
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Suivre Nexia Morocco sur LinkedIn"
-              className="w-14 h-14 md:w-16 md:h-16 bg-white/30 hover:bg-white/70 rounded-full flex items-center justify-center transition-colors duration-200"
+              className="w-14 h-14 md:w-16 md:h-16 shrink-0 bg-white/30 hover:bg-white/70 rounded-full flex items-center justify-center transition-colors duration-200"
             >
               <Linkedin className="h-7 w-7 md:h-8 md:w-8" />
+            </a>
+            <a
+              href="https://www.instagram.com/nexia.morocco/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Suivre Nexia Morocco sur Instagram"
+              className="w-14 h-14 md:w-16 md:h-16 shrink-0 bg-white/30 hover:bg-white/70 rounded-full flex items-center justify-center transition-colors duration-200"
+            >
+              <Instagram className="h-7 w-7 md:h-8 md:w-8" />
+            </a>
+            <a
+              href="https://www.facebook.com/profile.php?id=61568690997634"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Suivre Nexia Morocco sur Facebook"
+              className="w-14 h-14 md:w-16 md:h-16 shrink-0 bg-white/30 hover:bg-white/70 rounded-full flex items-center justify-center transition-colors duration-200"
+            >
+              <Facebook className="h-7 w-7 md:h-8 md:w-8" />
             </a>
             <a
               href="https://wa.me/212699024526"
@@ -138,7 +159,7 @@ export default function Footer() {
               rel="noopener noreferrer"
               data-tracking-location="footer"
               aria-label="Contacter Nexia Morocco sur WhatsApp"
-              className="w-14 h-14 md:w-16 md:h-16 bg-green-700 hover:bg-green-800 rounded-full flex items-center justify-center transition-colors duration-200 group"
+              className="w-14 h-14 md:w-16 md:h-16 shrink-0 bg-green-700 hover:bg-green-800 rounded-full flex items-center justify-center transition-colors duration-200 group"
               title="Contact us on WhatsApp"
             >
               <svg className="h-7 w-7 md:h-8 md:w-8 text-white" fill="currentColor" viewBox="0 0 24 24">

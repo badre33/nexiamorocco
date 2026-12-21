@@ -36,13 +36,13 @@ export default function ImageWithCardSection() {
                   : "Découvrez notre cabinet, nos services et notre expertise. Téléchargez la présentation dans la langue de votre choix."}
               </p>
               <div className="grid gap-3 sm:grid-cols-2">
-                <Button asChild variant="nexia" size="lg" className="w-full h-auto min-h-12 whitespace-normal justify-center gap-2 px-4 py-3">
+                <Button asChild variant="nexia" size="lg" className="w-full h-auto min-h-12 whitespace-normal justify-center gap-2 px-4 py-3 text-nexia-primary focus-visible:ring-white">
                   <a href="/documents/presentation-nexia-morocco-2026.pdf" download="Nexia-Morocco-2026-FR.pdf" aria-label={isEnglish ? "Download the French presentation (PDF)" : "Télécharger la présentation en français (PDF)"}>
                     <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                     Français (PDF)
                   </a>
                 </Button>
-                <Button asChild variant="nexia" size="lg" className="w-full h-auto min-h-12 whitespace-normal justify-center gap-2 px-4 py-3">
+                <Button asChild variant="nexia" size="lg" className="w-full h-auto min-h-12 whitespace-normal justify-center gap-2 px-4 py-3 text-nexia-primary focus-visible:ring-white">
                   <a href="/documents/presentation-nexia-morocco-2026-en.pdf" download="Nexia-Morocco-2026-EN.pdf" aria-label={isEnglish ? "Download the English presentation (PDF)" : "Télécharger la présentation en anglais (PDF)"}>
                     <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
                     English (PDF)

@@ -1,39 +1,13 @@
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { ChevronLeft, ChevronRight, Download } from "lucide-react";
+import { Download } from "lucide-react";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 
-const documents = [
-  {
-    id: 1,
-    category: "PRÉSENTATION",
-    title: "Nexia Morocco 2026",
-    description: "Notre présentation institutionnelle détaillant nos services, notre expertise et notre vision pour accompagner votre croissance.",
-    downloadUrl: "/documents/presentation-nexia-morocco-2026.pdf",
-    buttonText: "Télécharger la présentation"
-  }
-];
-
 export default function ImageWithCardSection() {
-  const { t } = useSimpleLanguage();
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev === documents.length - 1 ? 0 : prev + 1));
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev === 0 ? documents.length - 1 : prev - 1));
-  };
-
-  const currentDocument = documents[currentSlide];
-
-  const handleDownload = (url: string) => {
-    window.open(url, '_blank');
-  };
+  const { language } = useSimpleLanguage();
+  const isEnglish = language === "en";
 
   return (
-    <section className="relative py-0">
+    <section id="presentation-2026" className="relative py-0 scroll-mt-24">
       {/* Background Image */}
       <div className="relative h-[600px] overflow-hidden">
         <img
@@ -51,49 +25,31 @@ export default function ImageWithCardSection() {
             {/* Card Content */}
             <div className="bg-nexia-primary p-8 rounded-lg shadow-professional max-w-lg">
               <p className="text-nexia-secondary text-sm uppercase tracking-wide mb-4">
-                {currentDocument.category}
+                {isEnglish ? "CORPORATE PRESENTATION" : "PRÉSENTATION INSTITUTIONNELLE"}
               </p>
               <h4 className="text-3xl font-bold text-white mb-6">
-                {currentDocument.title}
+                Nexia Morocco 2026
               </h4>
               <p className="text-white/90 mb-8 leading-relaxed">
-                {currentDocument.description}
+                {isEnglish
+                  ? "Discover our firm, services and expertise. Download the presentation in your preferred language."
+                  : "Découvrez notre cabinet, nos services et notre expertise. Téléchargez la présentation dans la langue de votre choix."}
               </p>
-              <Button 
-                variant="nexia" 
-                size="lg"
-                onClick={() => handleDownload(currentDocument.downloadUrl)}
-                className="flex items-center gap-2"
-              >
-                <Download className="h-4 w-4" />
-                {currentDocument.buttonText}
-              </Button>
+              <div className="grid gap-3 sm:grid-cols-2">
+                <Button asChild variant="nexia" size="lg" className="w-full h-auto min-h-12 whitespace-normal justify-center gap-2 px-4 py-3">
+                  <a href="/documents/presentation-nexia-morocco-2026.pdf" download="Nexia-Morocco-2026-FR.pdf" aria-label={isEnglish ? "Download the French presentation (PDF)" : "Télécharger la présentation en français (PDF)"}>
+                    <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    Français (PDF)
+                  </a>
+                </Button>
+                <Button asChild variant="nexia" size="lg" className="w-full h-auto min-h-12 whitespace-normal justify-center gap-2 px-4 py-3">
+                  <a href="/documents/presentation-nexia-morocco-2026-en.pdf" download="Nexia-Morocco-2026-EN.pdf" aria-label={isEnglish ? "Download the English presentation (PDF)" : "Télécharger la présentation en anglais (PDF)"}>
+                    <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+                    English (PDF)
+                  </a>
+                </Button>
+              </div>
             </div>
-
-            {/* Navigation Controls */}
-            {documents.length > 1 && (
-            <div className="flex items-center space-x-4 mt-8 lg:mt-0">
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={prevSlide}
-                className="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm rounded-full w-12 h-12"
-              >
-                <ChevronLeft className="h-6 w-6" />
-              </Button>
-              <Button
-                variant="ghost"
-                size="icon"
-                onClick={nextSlide}
-                className="bg-white/20 hover:bg-white/30 text-white backdrop-blur-sm rounded-full w-12 h-12"
-              >
-                <ChevronRight className="h-6 w-6" />
-              </Button>
-              <span className="text-white font-medium ml-4">
-                {currentSlide + 1}/{documents.length}
-              </span>
-            </div>
-            )}
           </div>
         </div>
       </div>

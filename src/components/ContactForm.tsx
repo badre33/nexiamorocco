@@ -614,7 +614,7 @@ export default function ContactForm() {
               <div className="space-y-2">
                 <Label htmlFor="company" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                   <Building2 className="w-4 h-4 text-nexia-secondary" />
-                  {t('contactForm.company')} <span className="font-normal text-gray-500">({t('contactForm.optional')})</span>
+                  {`${t('contactForm.company')} (${t('contactForm.optional')})`}
                 </Label>
                 <Input
                   id="company"

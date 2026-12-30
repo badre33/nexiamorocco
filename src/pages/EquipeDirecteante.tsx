@@ -170,7 +170,7 @@ const EquipeDirecteante = () => {
               {t('team.ctaSubtitle')}
             </p>
             <a 
-              href="/contact" 
+              href="/contact/"
               className="inline-flex items-center justify-center nexia-button-primary font-medium px-8 py-4 text-lg"
             >
               {t('team.ctaButton')}

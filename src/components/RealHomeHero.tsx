@@ -11,21 +11,21 @@ const getSlides = (t: (key: string) => string) => [
     title: t('hero.slide1.title'),
     subtitle: t('hero.slide1.subtitle'),
     buttonText: t('hero.slide1.button'),
-    link: "/domaines-expertise"
+    link: "/domaines-expertise/"
   },
   {
     id: 2,
     title: t('hero.slide2.title'),
     subtitle: t('hero.slide2.subtitle'),
     buttonText: t('hero.slide2.button'),
-    link: "/a-propos"
+    link: "/a-propos/"
   },
   {
     id: 3,
     title: t('hero.slide3.title'),
     subtitle: t('hero.slide3.subtitle'),
     buttonText: t('hero.slide3.button'),
-    link: "/equipe-dirigeante"
+    link: "/equipe-dirigeante/"
   }
 ];
 

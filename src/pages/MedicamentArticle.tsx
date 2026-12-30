@@ -84,7 +84,7 @@ export default function MedicamentArticle() {
       {/* Article Header */}
       <section className="py-16 bg-nexia-primary">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
-          <Link to="/perspectives-mondiales" className="inline-flex items-center text-white/80 hover:text-white mb-6">
+          <Link to="/perspectives-mondiales/" className="inline-flex items-center text-white/80 hover:text-white mb-6">
             <ArrowLeft className="w-4 h-4 mr-2" />
             {content.backLink}
           </Link>
@@ -206,7 +206,7 @@ export default function MedicamentArticle() {
               {content.content.ctaDescription}
             </p>
             <Button asChild variant="secondary" size="lg">
-              <Link to="/contact">{content.content.ctaButton}</Link>
+              <Link to="/contact/">{content.content.ctaButton}</Link>
             </Button>
           </div>
         </div>

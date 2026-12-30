@@ -54,7 +54,7 @@ export default function ConversionTracker() {
         return;
       }
       if (href.includes("wa.me/")) {
-        trackEvent("whatsapp_click", { link_location: locationName });
+        trackEvent(locationName === "contact_candidature" ? "whatsapp_career_click" : "whatsapp_click", { link_location: locationName });
         return;
       }
       if (href.includes("google.com/maps")) {

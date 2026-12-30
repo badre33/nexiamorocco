@@ -75,7 +75,7 @@
     if (href.indexOf("tel:") === 0) {
       track("phone_click", { link_location: locationName });
     } else if (target.hostname === "wa.me") {
-      track("whatsapp_click", { link_location: locationName });
+      track(locationName === "contact_candidature" ? "whatsapp_career_click" : "whatsapp_click", { link_location: locationName });
     } else if (href.indexOf("/contact") !== -1) {
       track("cta_click", {
         link_location: "seo_landing_page",

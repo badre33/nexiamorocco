@@ -85,7 +85,7 @@ function renderSection(section: ArticleSection, idx: number, lang: "fr" | "en") 
           <h3 className="text-2xl font-bold mb-4">{section.title}</h3>
           <p className="mb-6 text-white/90">{section.description}</p>
           <Button asChild variant="secondary" size="lg">
-            <Link to="/contact">{section.button}</Link>
+            <Link to="/contact/">{section.button}</Link>
           </Button>
         </div>
       );
@@ -137,7 +137,7 @@ export default function InsightArticle() {
   }, [slug, lang, article, isPublished]);
 
   if (!isPublished || !article) {
-    return <Navigate to="/perspectives-mondiales" replace />;
+    return <Navigate to="/perspectives-mondiales/" replace />;
   }
 
   const t = {
@@ -153,7 +153,7 @@ export default function InsightArticle() {
       <section className="py-16 bg-nexia-primary">
         <div className="mx-auto max-w-4xl px-6 lg:px-8">
           <Link
-            to="/perspectives-mondiales"
+            to="/perspectives-mondiales/"
             className="inline-flex items-center text-white/80 hover:text-white mb-6 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />

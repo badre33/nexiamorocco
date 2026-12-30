@@ -19,7 +19,7 @@ export default function HomeAbout() {
               We understand that every business is unique, which is why we tailor our approach to meet your specific needs and objectives.
             </p>
             <Button asChild variant="professional" size="lg">
-              <Link to="/about">Learn More About Us</Link>
+              <Link to="/a-propos/">Learn More About Us</Link>
             </Button>
           </div>
 

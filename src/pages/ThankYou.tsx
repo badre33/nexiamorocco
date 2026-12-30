@@ -1,9 +1,11 @@
+import { useWhatsApp } from "@/hooks/useWhatsApp";
 import { CheckCircle2, Clock3, Home, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
 export default function ThankYou() {
+  const whatsappUrl = useWhatsApp();
   const service = window.sessionStorage.getItem("nexia_last_lead_service");
 
   return (
@@ -32,7 +34,7 @@ export default function ThankYou() {
 
           <div className="flex flex-col justify-center gap-3 sm:flex-row">
             <a
-              href="https://wa.me/212699024526"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-tracking-location="thank_you"

@@ -1,3 +1,4 @@
+import { useWhatsApp } from "@/hooks/useWhatsApp";
 import HomeImage from "@/components/HomeImage";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,27 +15,29 @@ import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 
 const getNavigation = (t: (key: string) => string) => [
   { name: t('nav.home'), href: "/" },
-  { name: t('nav.expertise'), href: "/domaines-expertise" },
-  { name: t('nav.team'), href: "/equipe-dirigeante" },
+  { name: t('nav.expertise'), href: "/domaines-expertise/" },
+  { name: t('nav.team'), href: "/equipe-dirigeante/" },
   { 
     name: t('nav.insights'), 
     href: "#",
     dropdown: [
-      { name: t('nav.globalPerspectives'), href: "/perspectives-mondiales" },
-      { name: t('nav.caseStudies'), href: "/etudes-de-cas" }
+      { name: t('nav.globalPerspectives'), href: "/perspectives-mondiales/" },
+      { name: t('nav.caseStudies'), href: "/etudes-de-cas/" }
     ]
   },
-  { name: t('nav.about'), href: "/a-propos" },
-  { name: t('nav.contact'), href: "/contact" },
+  { name: t('nav.about'), href: "/a-propos/" },
+  { name: t('nav.contact'), href: "/contact/" },
 ];
 
 export default function Header() {
+  const whatsappUrl = useWhatsApp();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
   const { t } = useSimpleLanguage();
   const navigation = getNavigation(t);
 
-  const isInsightsActive = location.pathname === "/perspectives-mondiales" || location.pathname === "/etudes-de-cas";
+  const activePath = location.pathname.replace(/\/?$/, "/");
+  const isInsightsActive = activePath === "/perspectives-mondiales/" || activePath === "/etudes-de-cas/";
 
   return (
     <header className="bg-nexia-primary border-none">
@@ -56,7 +59,7 @@ export default function Header() {
           <nav className="hidden lg:flex items-center space-x-4 xl:space-x-6">
             <SimpleLanguageToggle />
             <a
-              href="https://wa.me/212699024526?text=Bonjour%2C%20je%20souhaite%20échanger%20avec%20un%20expert%20Nexia%20Morocco."
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-tracking-location="header"
@@ -69,7 +72,7 @@ export default function Header() {
               WhatsApp
             </a>
             <Link
-              to="/contact"
+              to="/contact/"
               data-tracking-location="header"
               className="inline-flex items-center px-5 py-2 rounded-full border border-white/40 text-white text-sm xl:text-base font-poppins font-medium hover:bg-white hover:text-nexia-primary transition-colors duration-200"
             >
@@ -106,7 +109,7 @@ export default function Header() {
                   key={item.name}
                   to={item.href}
                   className={`text-white font-poppins font-medium pb-1 border-b-4 transition-colors duration-300 text-sm xl:text-base ${
-                    location.pathname === item.href
+                    activePath === item.href
                       ? "border-nexia-secondary"
                       : "border-transparent hover:border-nexia-secondary"
                   }`}
@@ -140,7 +143,7 @@ export default function Header() {
           <div className="px-4 sm:px-6 py-4 space-y-2">
             {/* WhatsApp mobile */}
             <a
-              href="https://wa.me/212699024526?text=Bonjour%2C%20je%20souhaite%20échanger%20avec%20un%20expert%20Nexia%20Morocco."
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 px-3 py-2 text-white font-poppins font-medium"
@@ -163,7 +166,7 @@ export default function Header() {
                         key={subItem.name}
                         to={subItem.href}
                         className={`block px-6 py-2 text-white font-poppins font-medium transition-colors duration-200 ${
-                          location.pathname === subItem.href
+                          activePath === subItem.href
                             ? "text-nexia-secondary"
                             : "hover:text-nexia-secondary"
                         }`}
@@ -181,7 +184,7 @@ export default function Header() {
                   key={item.name}
                   to={item.href}
                   className={`block px-3 py-2 text-white font-poppins font-medium transition-colors duration-200 ${
-                    location.pathname === item.href
+                    activePath === item.href
                       ? "text-nexia-secondary"
                       : "hover:text-nexia-secondary"
                   }`}

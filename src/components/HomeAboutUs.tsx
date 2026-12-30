@@ -27,7 +27,7 @@ export default function HomeAboutUs() {
             {t('about.description')}
           </p>
           <Link
-            to="/a-propos"
+            to="/a-propos/"
             className="inline-flex items-center text-nexia-primary font-poppins font-medium text-lg hover:underline transition-colors duration-300 group bg-white/90 p-3 rounded-lg w-fit"
           >
             {t('about.link')}

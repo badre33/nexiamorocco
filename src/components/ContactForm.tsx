@@ -332,7 +332,7 @@ export default function ContactForm() {
 
     // Honeypot: silently absorb automated spam submissions.
     if (formData.website.trim()) {
-      navigate('/merci');
+      navigate('/merci/');
       return;
     }
     
@@ -444,7 +444,7 @@ export default function ContactForm() {
     });
 
     setIsSubmitting(false);
-    navigate('/merci');
+    navigate('/merci/');
   };
 
   return (

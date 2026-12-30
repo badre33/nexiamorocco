@@ -1,3 +1,4 @@
+import { useWhatsApp } from "@/hooks/useWhatsApp";
 import routes from "@/seo/routes.json";
 import { Facebook, Instagram, Linkedin } from "lucide-react";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
@@ -11,6 +12,7 @@ const getFooterLinks = (t: (key: string) => string) => [
 ];
 
 export default function Footer() {
+  const whatsappUrl = useWhatsApp();
   const { t } = useSimpleLanguage();
   const footerLinks = getFooterLinks(t);
   
@@ -45,40 +47,40 @@ export default function Footer() {
         <div className="mb-10 border-t border-white/20 pt-8">
           <h3 className="text-lg font-semibold font-poppins mb-3">Nos expertises</h3>
           <nav className="flex flex-wrap gap-x-6 gap-y-2">
-            <a href="/accompagnement-entreprises-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/accompagnement-entreprises-maroc/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Accompagnement des entreprises au Maroc
             </a>
-            <a href="/s-implanter-au-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/s-implanter-au-maroc/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               S’implanter au Maroc
             </a>
-            <a href="/investir-acquerir-entreprise-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/investir-acquerir-entreprise-maroc/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Investir ou acquérir au Maroc
             </a>
-            <a href="/expertise-comptable-audit-casablanca" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/expertise-comptable-audit-casablanca/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Expertise comptable &amp; audit à Casablanca
             </a>
-            <a href="/commissaire-aux-comptes-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/commissaire-aux-comptes-maroc/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Commissaire aux comptes au Maroc
             </a>
-            <a href="/honoraires-expert-comptable-casablanca" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/honoraires-expert-comptable-casablanca/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Honoraires d'expert-comptable
             </a>
-            <a href="/externalisation-paie-casablanca" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/externalisation-paie-casablanca/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Externalisation de la paie
             </a>
-            <a href="/conseil-fiscal-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/conseil-fiscal-maroc/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Conseil fiscal au Maroc
             </a>
-            <a href="/due-diligence-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/due-diligence-maroc/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Due diligence au Maroc
             </a>
-            <a href="/implantation-filiale-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/implantation-filiale-maroc/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Implantation de filiale
             </a>
-            <a href="/creer-societe-maroc" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/creer-societe-maroc/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Créer une société au Maroc
             </a>
-            <a href="/domaines-expertise" className="text-nexia-primary hover:underline transition-colors font-poppins">
+            <a href="/domaines-expertise/" className="text-nexia-primary hover:underline transition-colors font-poppins">
               Nos domaines d'expertise
             </a>
           </nav>
@@ -154,7 +156,7 @@ export default function Footer() {
               <Facebook className="h-7 w-7 md:h-8 md:w-8" />
             </a>
             <a
-              href="https://wa.me/212699024526"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-tracking-location="footer"

@@ -657,7 +657,7 @@ export default function Insights() {
                        className="bg-nexia-primary hover:bg-nexia-primary/90"
                        onClick={() => {
                          if (featuredInsight.id === 1) {
-                           window.location.href = '/perspectives-mondiales/cout-medicaments-maroc';
+                           window.location.href = '/perspectives-mondiales/cout-medicaments-maroc/';
                          } else if (featuredInsight.source) {
                            window.open(featuredInsight.source, '_blank');
                          }
@@ -727,7 +727,7 @@ export default function Insights() {
                      className="w-full group"
                      onClick={() => {
                        if (insight.id === 1) {
-                         window.location.href = '/perspectives-mondiales/cout-medicaments-maroc';
+                         window.location.href = '/perspectives-mondiales/cout-medicaments-maroc/';
                        } else if (insight.source) {
                          window.open(insight.source, '_blank');
                        }

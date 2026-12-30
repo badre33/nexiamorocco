@@ -36,7 +36,7 @@ export default function ServiceLanding() {
 
   const contactParams = new URLSearchParams({ service: page.serviceValue, source: page.slug });
   if (page.clientProfile) contactParams.set("profile", page.clientProfile);
-  const contactUrl = `/contact?${contactParams.toString()}#formulaire-contact`;
+  const contactUrl = `/contact/?${contactParams.toString()}#formulaire-contact`;
 
   return (
     <div className="min-h-screen bg-white">
@@ -47,7 +47,7 @@ export default function ServiceLanding() {
           <div className="relative mx-auto max-w-7xl px-6 py-20 lg:px-8 lg:py-28">
             <nav aria-label="Fil d'Ariane" className="mb-8 flex items-center gap-2 text-sm text-white/70">
               <Link to="/" className="hover:text-white">Accueil</Link><ChevronRight className="h-4 w-4" />
-              <Link to="/domaines-expertise" className="hover:text-white">Expertises</Link><ChevronRight className="h-4 w-4" />
+              <Link to="/domaines-expertise/" className="hover:text-white">Expertises</Link><ChevronRight className="h-4 w-4" />
               <span className="text-white">{page.eyebrow}</span>
             </nav>
             <div className="max-w-4xl">
@@ -115,7 +115,7 @@ export default function ServiceLanding() {
 
         <section className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
           <h2 className="mb-6 text-2xl font-bold text-nexia-primary">Expertises complémentaires</h2>
-          <div className="grid gap-4 md:grid-cols-3">{page.related.map((relatedSlug) => { const related = servicePageBySlug[relatedSlug]; return related ? <Link key={relatedSlug} to={`/${relatedSlug}`} className="group flex items-center justify-between border p-5 font-semibold text-nexia-primary transition hover:border-nexia-secondary hover:bg-slate-50"><span>{related.eyebrow}</span><ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" /></Link> : null; })}</div>
+          <div className="grid gap-4 md:grid-cols-3">{page.related.map((relatedSlug) => { const related = servicePageBySlug[relatedSlug]; return related ? <Link key={relatedSlug} to={`/${relatedSlug}/`} className="group flex items-center justify-between border p-5 font-semibold text-nexia-primary transition hover:border-nexia-secondary hover:bg-slate-50"><span>{related.eyebrow}</span><ArrowRight className="h-5 w-5 transition group-hover:translate-x-1" /></Link> : null; })}</div>
         </section>
       </main>
       <Footer />

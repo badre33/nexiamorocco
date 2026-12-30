@@ -221,27 +221,27 @@ const countryCodes = [
   { code: "+998", country: "Ouzbékistan", flag: "🇺🇿" }
 ];
 
-const serviceOptions = [
-  { value: "audit", fr: "Audit et assurance", en: "Audit and assurance" },
-  { value: "commissariat-aux-comptes", fr: "Commissariat aux comptes", en: "Statutory audit" },
-  { value: "expertise-comptable", fr: "Expertise comptable", en: "Accounting services" },
-  { value: "externalisation-comptable", fr: "Externalisation comptable", en: "Accounting outsourcing" },
-  { value: "conseil-fiscal", fr: "Conseil fiscal", en: "Tax advisory" },
-  { value: "prix-transfert", fr: "Prix de transfert", en: "Transfer pricing" },
-  { value: "conseil-juridique", fr: "Conseil juridique", en: "Legal advisory" },
-  { value: "creation-societe", fr: "Création de société", en: "Company formation" },
-  { value: "implantation-maroc", fr: "Implantation au Maroc", en: "Business establishment in Morocco" },
-  { value: "social-paie", fr: "Social et paie", en: "Payroll and employment" },
-  { value: "conseil-gestion", fr: "Conseil en gestion", en: "Management advisory" },
-  { value: "due-diligence", fr: "Due diligence", en: "Due diligence" },
-  { value: "corporate-finance", fr: "Corporate finance et transactions", en: "Corporate finance and transactions" },
-  { value: "evaluation", fr: "Évaluation d’entreprises", en: "Business valuation" },
-  { value: "restructuration", fr: "Restructuration", en: "Restructuring" },
-  { value: "consolidation", fr: "Consolidation", en: "Consolidation" },
-  { value: "ifrs", fr: "Normes IFRS", en: "IFRS standards" },
-  { value: "formation", fr: "Formation", en: "Training" },
-  { value: "autre", fr: "Autre", en: "Other" },
-];
+const allowedServices = new Set([
+  "audit",
+  "commissariat-aux-comptes",
+  "expertise-comptable",
+  "externalisation-comptable",
+  "conseil-fiscal",
+  "prix-transfert",
+  "conseil-juridique",
+  "creation-societe",
+  "implantation-maroc",
+  "social-paie",
+  "conseil-gestion",
+  "due-diligence",
+  "corporate-finance",
+  "evaluation",
+  "restructuration",
+  "consolidation",
+  "ifrs",
+  "formation",
+  "autre",
+]);
 
 export default function ContactForm() {
   const { language } = useSimpleLanguage();
@@ -250,6 +250,8 @@ export default function ContactForm() {
   const { hash, key } = useLocation();
   const [searchParams] = useSearchParams();
   const formLanguage = searchParams.get("lang") === "en" ? "en" : language;
+  const requestedService = searchParams.get("service") || "";
+  const service = allowedServices.has(requestedService) ? requestedService : "";
   const t = (name: string) => translate(formLanguage, name);
   const formHeading = useRef<HTMLHeadingElement>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -262,7 +264,6 @@ export default function ContactForm() {
     company: "",
     countryCode: "+212",
     phone: "",
-    service: "",
     clientProfile: "",
     projectStage: "",
     discoverySource: "",
@@ -273,11 +274,7 @@ export default function ContactForm() {
   const [errors, setErrors] = useState<{ [key: string]: string }>({});
 
   useEffect(() => {
-    const requestedService = searchParams.get("service") || "";
     const requestedProfile = searchParams.get("profile") || "";
-    if (serviceOptions.some((service) => service.value === requestedService)) {
-      setFormData((current) => ({ ...current, service: requestedService }));
-    }
     const allowedProfiles = new Set(["entreprise-marocaine", "groupe-etranger", "investisseur", "autre"]);
     if (allowedProfiles.has(requestedProfile)) {
       setFormData((current) => ({ ...current, clientProfile: requestedProfile }));
@@ -317,14 +314,6 @@ export default function ContactForm() {
     }
   };
 
-  const handleSelectChange = (value: string) => {
-    setFormData(prev => ({ ...prev, service: value }));
-    trackEvent("service_interest", { service: value, interaction: "contact_form_selection" });
-    if (errors.service) {
-      setErrors(prev => ({ ...prev, service: "" }));
-    }
-  };
-
   const selectedCountry = countryCodes.find(c => c.code === formData.countryCode) || countryCodes.find(c => c.code === "+212");
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -347,7 +336,7 @@ export default function ContactForm() {
     setIsSubmitting(true);
     trackEvent("contact_form_submit_attempt", {
       form_name: "contact",
-      service: formData.service || "non_precise",
+      service: service || "non_precise",
     });
 
     const notificationPayload = {
@@ -357,7 +346,7 @@ export default function ContactForm() {
       company: formData.company,
       countryCode: formData.countryCode,
       phone: formData.phone,
-      service: formData.service,
+      service,
       clientProfile: formData.clientProfile,
       projectStage: formData.projectStage,
       discoverySource: formData.discoverySource,
@@ -408,7 +397,7 @@ export default function ContactForm() {
       trackEvent("form_error", {
         form_name: "contact",
         error_type: "submission",
-        service: formData.service || "non_precise",
+        service: service || "non_precise",
       });
       toast({
         title: "Erreur",
@@ -419,14 +408,14 @@ export default function ContactForm() {
       return;
     }
 
-    trackGenerateLead(formData.service);
+    trackGenerateLead(service);
 
     toast({
       title: t('contactForm.success'),
       description: t('contactForm.successDesc'),
     });
 
-    window.sessionStorage.setItem('nexia_last_lead_service', formData.service || 'non_precise');
+    window.sessionStorage.setItem('nexia_last_lead_service', service || 'non_precise');
 
     setFormData({
       firstName: "",
@@ -435,7 +424,6 @@ export default function ContactForm() {
       company: "",
       countryCode: "+212",
       phone: "",
-      service: "",
       clientProfile: "",
       projectStage: "",
       discoverySource: "",
@@ -461,7 +449,7 @@ export default function ContactForm() {
         </div>
 
         {/* Form */}
-        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-6 md:p-8 lg:p-12">
+        <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-4 sm:p-6 md:p-8 lg:p-10">
           <form
             onSubmit={handleSubmit}
             onFocus={() => {
@@ -470,7 +458,7 @@ export default function ContactForm() {
                 trackEvent("contact_form_start", { form_name: "contact" });
               }
             }}
-            className="space-y-6"
+            className="space-y-4 sm:space-y-5"
             data-clarity-mask
           >
             <div className="sr-only" aria-hidden="true">
@@ -485,8 +473,8 @@ export default function ContactForm() {
               />
             </div>
             {/* Name Fields */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              <div className="space-y-2">
+            <div className="grid grid-cols-2 gap-3 md:gap-6">
+              <div className="space-y-2 min-w-0">
                 <Label htmlFor="firstName" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                   <User className="w-4 h-4 text-nexia-secondary" />
                   {t('contactForm.firstName')} *
@@ -495,6 +483,7 @@ export default function ContactForm() {
                   id="firstName"
                   type="text"
                   name="firstName"
+                  autoComplete="given-name"
                   value={formData.firstName}
                   onChange={handleChange}
                   className={`h-12 transition-all duration-200 ${errors.firstName ? 'border-red-500 focus:border-red-500' : 'border-gray-300 focus:border-nexia-secondary hover:border-gray-400'} focus:ring-2 focus:ring-nexia-secondary/20`}
@@ -503,7 +492,7 @@ export default function ContactForm() {
                 {errors.firstName && <p className="text-red-500 text-sm font-medium">{errors.firstName}</p>}
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-2 min-w-0">
                 <Label htmlFor="lastName" className="text-sm font-semibold text-gray-700">
                   {t('contactForm.lastName')} *
                 </Label>
@@ -511,6 +500,7 @@ export default function ContactForm() {
                   id="lastName"
                   type="text"
                   name="lastName"
+                  autoComplete="family-name"
                   value={formData.lastName}
                   onChange={handleChange}
                   className={`h-12 transition-all duration-200 ${errors.lastName ? 'border-red-500 focus:border-red-500' : 'border-gray-300 focus:border-nexia-secondary hover:border-gray-400'} focus:ring-2 focus:ring-nexia-secondary/20`}
@@ -521,23 +511,24 @@ export default function ContactForm() {
             </div>
 
             {/* Contact Fields */}
-            <p className="text-sm text-gray-500 -mb-3">
+            <p className="text-sm text-gray-600 -mb-1">
               {t('contactForm.contactMethodHint')}
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
               <div className="space-y-2">
                 <Label htmlFor="email" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                   <Mail className="w-4 h-4 text-nexia-secondary" />
-                  Email
+                  {t('contactForm.email')}
                 </Label>
                 <Input
                   id="email"
                   type="email"
                   name="email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   className={`h-12 transition-all duration-200 ${errors.email ? 'border-red-500 focus:border-red-500' : 'border-gray-300 focus:border-nexia-secondary hover:border-gray-400'} focus:ring-2 focus:ring-nexia-secondary/20`}
-                  placeholder="votre.email@exemple.com"
+                  placeholder={formLanguage === "en" ? "you@example.com" : "vous@exemple.com"}
                 />
                 {errors.email && <p className="text-red-500 text-sm font-medium">{errors.email}</p>}
               </div>
@@ -545,7 +536,7 @@ export default function ContactForm() {
               <div className="space-y-2">
                 <Label htmlFor="phone" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
                   <Phone className="w-4 h-4 text-nexia-secondary" />
-                  Téléphone
+                  {t('contactForm.phone')}
                 </Label>
                 <div className="relative">
                   <div className={`flex h-12 border rounded-md transition-all duration-200 ${errors.phone ? 'border-red-500' : 'border-gray-300 hover:border-gray-400 focus-within:border-nexia-secondary'} focus-within:ring-2 focus-within:ring-nexia-secondary/20`}>
@@ -554,7 +545,9 @@ export default function ContactForm() {
                       <button
                         type="button"
                         onClick={() => setShowCountryDropdown(!showCountryDropdown)}
-                        className="h-12 px-3 bg-gray-50 border-r border-gray-300 rounded-l-md hover:bg-gray-100 transition-colors focus:outline-none focus:bg-gray-100 min-w-[130px] flex items-center justify-center"
+                        aria-label={formLanguage === "en" ? "Country calling code" : "Indicatif téléphonique"}
+                        aria-expanded={showCountryDropdown}
+                        className="h-12 px-2 sm:px-3 bg-gray-50 border-r border-gray-300 rounded-l-md hover:bg-gray-100 transition-colors focus:outline-none focus:bg-gray-100 min-w-[92px] flex items-center justify-center"
                       >
                         <div className="flex items-center justify-center gap-2 h-full">
                           <span className="text-lg flex items-center">{selectedCountry?.flag}</span>
@@ -565,7 +558,7 @@ export default function ContactForm() {
                       
                       {/* Dropdown */}
                       {showCountryDropdown && (
-                        <div className="absolute top-full left-0 mt-1 w-80 bg-white border border-gray-200 rounded-lg shadow-xl z-50 max-h-60 overflow-y-auto">
+                        <div className="absolute top-full left-0 mt-1 w-[min(20rem,calc(100vw-4rem))] bg-white border border-gray-200 rounded-lg shadow-xl z-50 max-h-60 overflow-y-auto">
                           <div className="p-2">
                             {countryCodes.map((country) => (
                               <button
@@ -592,9 +585,10 @@ export default function ContactForm() {
                       id="phone"
                       type="tel"
                       name="phone"
+                      autoComplete="tel-national"
                       value={formData.phone}
                       onChange={handleChange}
-                      className="flex-1 h-12 border-0 focus:ring-0 rounded-l-none bg-white text-sm"
+                      className="flex-1 min-w-0 h-12 border-0 focus:ring-0 rounded-l-none bg-white text-sm"
                       placeholder="XX XX XX XX"
                     />
                   </div>
@@ -603,73 +597,22 @@ export default function ContactForm() {
               </div>
             </div>
 
-            {/* Company and Service */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              <div className="space-y-2">
-                <Label htmlFor="company" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
-                  <Building2 className="w-4 h-4 text-nexia-secondary" />
-                  Entreprise
-                </Label>
-                <Input
-                  id="company"
-                  type="text"
-                  name="company"
-                  value={formData.company}
-                  onChange={handleChange}
-                  className="h-12 border-gray-300 focus:border-nexia-secondary hover:border-gray-400 transition-all duration-200 focus:ring-2 focus:ring-nexia-secondary/20"
-                  placeholder="Nom de votre entreprise"
-                />
-              </div>
-
-              <div className="space-y-2">
-                <Label htmlFor="contact-service" className="text-sm font-semibold text-gray-700">
-                  {t("contactForm.service")}
-                </Label>
-                <Select onValueChange={handleSelectChange} value={formData.service}>
-                  <SelectTrigger id="contact-service" className="h-12 border-gray-300 focus:border-nexia-secondary hover:border-gray-400 transition-all duration-200 focus:ring-2 focus:ring-nexia-secondary/20">
-                    <SelectValue placeholder={t("contactForm.selectService")} />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white border border-gray-200 shadow-xl">
-                    {serviceOptions.map((service) => (
-                      <SelectItem key={service.value} value={service.value} className="hover:bg-nexia-secondary/10">
-                        {service[formLanguage]}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
-              </div>
-            </div>
-
-            {/* Lead qualification */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-              <div className="space-y-2">
-                <Label className="text-sm font-semibold text-gray-700">Votre situation</Label>
-                <Select onValueChange={(value) => setFormData((current) => ({ ...current, clientProfile: value }))} value={formData.clientProfile}>
-                  <SelectTrigger className="h-12 border-gray-300 focus:border-nexia-secondary">
-                    <SelectValue placeholder="Sélectionnez votre profil" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white border border-gray-200 shadow-xl">
-                    <SelectItem value="entreprise-marocaine">Entreprise implantée au Maroc</SelectItem>
-                    <SelectItem value="groupe-etranger">Groupe étranger / projet d’implantation</SelectItem>
-                    <SelectItem value="investisseur">Investisseur, acquéreur ou cédant</SelectItem>
-                    <SelectItem value="autre">Autre situation</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
-              <div className="space-y-2">
-                <Label className="text-sm font-semibold text-gray-700">Avancement du projet</Label>
-                <Select onValueChange={(value) => setFormData((current) => ({ ...current, projectStage: value }))} value={formData.projectStage}>
-                  <SelectTrigger className="h-12 border-gray-300 focus:border-nexia-secondary">
-                    <SelectValue placeholder="À quelle étape êtes-vous ?" />
-                  </SelectTrigger>
-                  <SelectContent className="bg-white border border-gray-200 shadow-xl">
-                    <SelectItem value="exploration">Réflexion / exploration</SelectItem>
-                    <SelectItem value="cadrage">Projet en cours de cadrage</SelectItem>
-                    <SelectItem value="urgent">Besoin immédiat ou échéance proche</SelectItem>
-                    <SelectItem value="recurrent">Accompagnement récurrent</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+            {/* Company */}
+            <div className="space-y-2">
+              <Label htmlFor="company" className="text-sm font-semibold text-gray-700 flex items-center gap-2">
+                <Building2 className="w-4 h-4 text-nexia-secondary" />
+                {`${t('contactForm.company')} (${t('contactForm.optional')})`}
+              </Label>
+              <Input
+                id="company"
+                type="text"
+                name="company"
+                autoComplete="organization"
+                value={formData.company}
+                onChange={handleChange}
+                className="h-12 border-gray-300 focus:border-nexia-secondary hover:border-gray-400 transition-all duration-200 focus:ring-2 focus:ring-nexia-secondary/20"
+                placeholder={formLanguage === "en" ? "Company name" : "Nom de votre entreprise"}
+              />
             </div>
 
             {/* Message */}
@@ -683,33 +626,73 @@ export default function ContactForm() {
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
-                rows={5}
+                rows={3}
                 className={`transition-all duration-200 resize-none ${errors.message ? 'border-red-500 focus:border-red-500' : 'border-gray-300 focus:border-nexia-secondary hover:border-gray-400'} focus:ring-2 focus:ring-nexia-secondary/20`}
                 placeholder={t('contactForm.yourMessage')}
               />
               {errors.message && <p className="text-red-500 text-sm font-medium">{errors.message}</p>}
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="discoverySource" className="text-sm font-semibold text-gray-700">
-                {t("contactForm.discoverySource")}
-              </Label>
-              <Input
-                id="discoverySource"
-                name="discoverySource"
-                value={formData.discoverySource}
-                onChange={handleChange}
-                maxLength={120}
-                placeholder={t("contactForm.discoverySourcePlaceholder")}
-              />
-            </div>
+            <details className="group rounded-lg border border-gray-200 bg-gray-50">
+              <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-3 rounded-lg px-4 py-3 text-sm font-medium text-nexia-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nexia-secondary [&::-webkit-details-marker]:hidden">
+                {t("contactForm.additionalDetails")}
+                <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden="true" />
+              </summary>
+              <div className="space-y-4 px-4 pb-4 pt-1">
+                {/* Lead qualification */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                  <div className="space-y-2">
+                    <Label htmlFor="contact-profile" className="text-sm font-semibold text-gray-700">{t("contactForm.profile")}</Label>
+                    <Select onValueChange={(value) => setFormData((current) => ({ ...current, clientProfile: value }))} value={formData.clientProfile}>
+                      <SelectTrigger id="contact-profile" className="h-12 border-gray-300 focus:border-nexia-secondary">
+                        <SelectValue placeholder={t("contactForm.selectProfile")} />
+                      </SelectTrigger>
+                      <SelectContent className="bg-white border border-gray-200 shadow-xl">
+                        <SelectItem value="entreprise-marocaine">{t("contactForm.profileMorocco")}</SelectItem>
+                        <SelectItem value="groupe-etranger">{t("contactForm.profileForeign")}</SelectItem>
+                        <SelectItem value="investisseur">{t("contactForm.profileInvestor")}</SelectItem>
+                        <SelectItem value="autre">{t("contactForm.profileOther")}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="contact-stage" className="text-sm font-semibold text-gray-700">{t("contactForm.stage")}</Label>
+                    <Select onValueChange={(value) => setFormData((current) => ({ ...current, projectStage: value }))} value={formData.projectStage}>
+                      <SelectTrigger id="contact-stage" className="h-12 border-gray-300 focus:border-nexia-secondary">
+                        <SelectValue placeholder={t("contactForm.selectStage")} />
+                      </SelectTrigger>
+                      <SelectContent className="bg-white border border-gray-200 shadow-xl">
+                        <SelectItem value="exploration">{t("contactForm.stageExploration")}</SelectItem>
+                        <SelectItem value="cadrage">{t("contactForm.stagePlanning")}</SelectItem>
+                        <SelectItem value="urgent">{t("contactForm.stageUrgent")}</SelectItem>
+                        <SelectItem value="recurrent">{t("contactForm.stageRecurring")}</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
+
+                <div className="space-y-2">
+                  <Label htmlFor="discoverySource" className="text-sm font-semibold text-gray-700">
+                    {t("contactForm.discoverySource")}
+                  </Label>
+                  <Input
+                    id="discoverySource"
+                    name="discoverySource"
+                    value={formData.discoverySource}
+                    onChange={handleChange}
+                    maxLength={120}
+                    placeholder={t("contactForm.discoverySourcePlaceholder")}
+                  />
+                </div>
+              </div>
+            </details>
 
             {/* Submit Button */}
-            <div className="flex justify-center pt-6">
+            <div className="flex justify-center pt-2">
               <Button
                 type="submit"
                 disabled={isSubmitting}
-                className="bg-gradient-to-r from-nexia-primary to-nexia-primary/90 hover:from-nexia-primary/90 hover:to-nexia-primary text-white px-8 py-4 h-auto text-base font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg flex items-center gap-3 min-w-[200px] shadow-md"
+                className="bg-gradient-to-r from-nexia-primary to-nexia-primary/90 hover:from-nexia-primary/90 hover:to-nexia-primary text-white px-8 py-4 h-auto text-base font-semibold rounded-xl transition-all duration-300 transform hover:scale-105 hover:shadow-lg flex items-center gap-3 min-w-[200px] w-full sm:w-auto shadow-md"
               >
                 {isSubmitting ? (
                   <>
@@ -726,7 +709,7 @@ export default function ContactForm() {
             </div>
           </form>
           {/* Information Note */}
-          <div className="bg-gradient-to-r from-blue-50 to-nexia-secondary/5 border border-blue-200 rounded-xl p-4">
+          <div className="mt-4 bg-gradient-to-r from-blue-50 to-nexia-secondary/5 border border-blue-200 rounded-xl p-4">
             <div className="flex items-start gap-3">
               <CheckCircle className="w-5 h-5 text-nexia-secondary mt-0.5 flex-shrink-0" />
               <div className="text-sm text-blue-800">

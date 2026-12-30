@@ -75,7 +75,7 @@ export default function WhyNexia() {
 
               <div className="pt-4">
                 <Button asChild variant="professional" size="lg" className="w-full lg:w-auto shadow-lg hover:shadow-xl transition-all duration-300">
-                  <Link to="/about" className="inline-flex items-center justify-center">
+                  <Link to="/a-propos/" className="inline-flex items-center justify-center">
                     {t('whyNexia.button')}
                     <svg className="ml-2 w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

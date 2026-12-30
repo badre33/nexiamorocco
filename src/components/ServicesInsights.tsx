@@ -43,7 +43,7 @@ export default function ServicesInsights() {
           </p>
           <div className="flex-grow"></div>
           <Button asChild className="nexia-button-outline font-poppins font-medium px-6 lg:px-10 text-base w-fit">
-            <Link to="/perspectives-mondiales" onClick={() => window.scrollTo(0, 0)}>{t('servicesInsights.button')}</Link>
+            <Link to="/perspectives-mondiales/" onClick={() => window.scrollTo(0, 0)}>{t('servicesInsights.button')}</Link>
           </Button>
           
           {/* Navigation Controls */}

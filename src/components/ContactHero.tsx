@@ -1,7 +1,9 @@
+import { useWhatsApp, applicationUrl } from "@/hooks/useWhatsApp";
 import { useSimpleLanguage } from "@/hooks/useSimpleLanguage";
 
 export default function ContactHero() {
-  const { t } = useSimpleLanguage();
+  const whatsappUrl = useWhatsApp();
+  const { t, language } = useSimpleLanguage();
   
   return (
     <section className="relative min-h-[400px] py-12 md:py-16 lg:py-20 flex items-center justify-center overflow-hidden">
@@ -25,7 +27,7 @@ export default function ContactHero() {
           {/* WhatsApp Contact */}
           <div className="inline-block">
             <a 
-              href="https://wa.me/212699024526"
+              href={whatsappUrl}
               target="_blank"
               rel="noopener noreferrer"
               data-tracking-location="contact_hero"
@@ -37,6 +39,14 @@ export default function ContactHero() {
               WhatsApp: +212 699-024526
             </a>
           </div>
+          <p className="mt-5 border-t border-gray-200 pt-4 text-sm text-gray-700">
+            {language === "en" ? "Careers · " : "Candidatures · "}
+            <a href={applicationUrl} target="_blank" rel="noopener noreferrer"
+              data-tracking-location="contact_candidature"
+              className="font-semibold text-nexia-primary underline underline-offset-4">
+              {language === "en" ? "Apply via WhatsApp" : "Envoyer ma candidature sur WhatsApp"}
+            </a>
+          </p>
         </div>
       </div>
     </section>

@@ -28,14 +28,14 @@ export default function HowCanWeHelp() {
               {t('help.description')}
             </p>
             <Button asChild className="nexia-button-primary font-poppins font-medium px-6 md:px-10">
-              <Link to="/contact" data-tracking-location="how_can_we_help">{t('help.button')}</Link>
+              <Link to="/contact/" data-tracking-location="how_can_we_help">{t('help.button')}</Link>
             </Button>
             <p className="text-nexia-primary font-poppins text-sm md:text-base pt-2">
-              <a href="/expertise-comptable-audit-casablanca" className="underline hover:decoration-2 transition-colors">
+              <a href="/expertise-comptable-audit-casablanca/" className="underline hover:decoration-2 transition-colors">
                 Expertise comptable &amp; audit à Casablanca
               </a>
               {" · "}
-              <a href="/creer-societe-maroc" className="underline hover:decoration-2 transition-colors">
+              <a href="/creer-societe-maroc/" className="underline hover:decoration-2 transition-colors">
                 Créer une société au Maroc
               </a>
             </p>

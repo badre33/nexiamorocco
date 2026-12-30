@@ -18,7 +18,7 @@ export default function CaseStudySection() {
               {t('caseStudy.description')}
             </p>
             <Button asChild variant="professional" size="lg">
-              <Link to="/etudes-de-cas" onClick={() => window.scrollTo(0, 0)}>{t('caseStudy.button')}</Link>
+              <Link to="/etudes-de-cas/" onClick={() => window.scrollTo(0, 0)}>{t('caseStudy.button')}</Link>
             </Button>
           </div>
 

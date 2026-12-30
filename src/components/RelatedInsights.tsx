@@ -37,7 +37,7 @@ export default function RelatedInsights() {
               Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
             </p>
             <Button asChild variant="professional" size="lg">
-              <Link to="/insights">Explore more Insights</Link>
+              <Link to="/perspectives-mondiales/">Explore more Insights</Link>
             </Button>
             
             <div className="flex items-center gap-4 pt-4">

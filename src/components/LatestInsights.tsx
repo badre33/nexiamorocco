@@ -42,7 +42,7 @@ export default function LatestInsights() {
             {t('latestInsights.description')}
           </p>
           <Button asChild className="nexia-button-outline font-poppins font-medium px-6 lg:px-10 text-sm md:text-base">
-            <Link to="/perspectives-mondiales" onClick={() => window.scrollTo(0, 0)}>{t('latestInsights.button')}</Link>
+            <Link to="/perspectives-mondiales/" onClick={() => window.scrollTo(0, 0)}>{t('latestInsights.button')}</Link>
           </Button>
           
 

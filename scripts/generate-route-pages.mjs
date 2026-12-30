@@ -4,6 +4,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 const projectRoot = dirname(dirname(fileURLToPath(import.meta.url)));
+const waMessages = JSON.parse(await readFile(join(projectRoot, "src/data/whatsapp.json"), "utf8"));
 const distRoot = join(projectRoot, "dist");
 const template = await readFile(join(distRoot, "index.html"), "utf8");
 const buildDateTag = /<meta name="nexia-build-date" content="(\d{4}-\d{2}-\d{2})"\s*\/?>/;
@@ -81,7 +82,7 @@ function renderStaticContent(path, seo) {
         ${seo.officeAddress ? `
           <address>${escapeHtml(seo.officeAddress.streetAddress)}, ${escapeHtml(seo.officeAddress.addressLocality)}</address>
           <p><a class="seo-cta" href="tel:${seo.officePhone.number}">Appeler le ${escapeHtml(seo.officePhone.label)}</a>
-            <a class="seo-cta" href="${seo.officeWhatsApp}">WhatsApp</a></p>
+            <a class="seo-cta" href="https://wa.me/212699024526?text=${encodeURIComponent(waMessages["/bureau-tanger/"])}">WhatsApp</a></p>
           <section><h2>Nos services</h2><ul>
             ${servicePages.map(({ slug, title }) => `<li><a href="${routeHref(slug)}">${escapeHtml(title)}</a></li>`).join("")}
           </ul></section>

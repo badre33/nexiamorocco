@@ -64,7 +64,7 @@ export default function HomeFeaturedInsight() {
                 <Button 
                   className="bg-nexia-primary hover:bg-nexia-primary/90 text-sm sm:text-base"
                   onClick={() => {
-                    window.location.href = '/perspectives-mondiales/cout-medicaments-maroc';
+                    window.location.href = '/perspectives-mondiales/cout-medicaments-maroc/';
                     window.scrollTo(0, 0);
                   }}
                 >
@@ -83,7 +83,7 @@ export default function HomeFeaturedInsight() {
             size="lg"
             className="text-sm sm:text-base"
             onClick={() => {
-              window.location.href = '/perspectives-mondiales';
+              window.location.href = '/perspectives-mondiales/';
               window.scrollTo(0, 0);
             }}
           >

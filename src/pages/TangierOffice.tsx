@@ -1,3 +1,4 @@
+import { useWhatsApp } from "@/hooks/useWhatsApp";
 import { Link } from "react-router-dom";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
@@ -7,6 +8,7 @@ import routes from "@/seo/routes.json";
 const office = routes["/bureau-tanger"];
 
 export default function TangierOffice() {
+  const whatsappUrl = useWhatsApp();
   return (
     <div className="min-h-screen bg-white">
       <Header />
@@ -22,10 +24,10 @@ export default function TangierOffice() {
             <a href={`tel:${office.officePhone.number}`} data-tracking-location="tanger_office_phone" className="inline-flex bg-nexia-primary px-5 py-3 font-semibold text-white">
               Appeler le {office.officePhone.label}
             </a>
-            <a href={office.officeWhatsApp} data-tracking-location="tanger_office_whatsapp" className="inline-flex border border-nexia-primary px-5 py-3 font-semibold text-nexia-primary">
+            <a href={whatsappUrl} data-tracking-location="tanger_office_whatsapp" className="inline-flex border border-nexia-primary px-5 py-3 font-semibold text-nexia-primary">
               WhatsApp
             </a>
-            <Link to="/contact" className="inline-flex px-5 py-3 font-semibold text-nexia-primary underline">
+            <Link to="/contact/" className="inline-flex px-5 py-3 font-semibold text-nexia-primary underline">
               Formulaire de contact
             </Link>
           </div>

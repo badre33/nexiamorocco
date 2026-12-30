@@ -15,7 +15,7 @@ export default function OurCapabilities() {
             {t('ourCapabilities.subtitle')}
           </p>
         <Button asChild className="nexia-button font-poppins font-medium px-8 md:px-10 text-base md:text-lg">
-          <Link to="/contact" data-tracking-location="capabilities">{t('capabilities.button')}</Link>
+          <Link to="/contact/" data-tracking-location="capabilities">{t('capabilities.button')}</Link>
         </Button>
       </div>
     </section>

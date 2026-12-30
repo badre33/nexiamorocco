@@ -26,10 +26,10 @@ export default function HomeHero() {
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center animate-fade-in">
             <Button asChild variant="nexia" size="lg" className="text-lg px-8 py-4">
-              <Link to="/about">Learn More</Link>
+              <Link to="/a-propos/">Learn More</Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="text-lg px-8 py-4 bg-white/10 text-white border-white hover:bg-white hover:text-nexia-primary">
-              <Link to="/contact">Get in Touch</Link>
+              <Link to="/contact/">Get in Touch</Link>
             </Button>
           </div>
         </div>

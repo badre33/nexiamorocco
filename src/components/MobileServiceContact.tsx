@@ -1,9 +1,11 @@
+import { useWhatsApp } from "@/hooks/useWhatsApp";
 type MobileServiceContactProps = {
   slug: string;
   language?: "fr" | "en";
 };
 
 export default function MobileServiceContact({ slug, language = "fr" }: MobileServiceContactProps) {
+  const whatsappUrl = useWhatsApp();
   return (
     <div className="pb-[calc(4.5rem+env(safe-area-inset-bottom))] md:hidden">
       <nav
@@ -18,7 +20,7 @@ export default function MobileServiceContact({ slug, language = "fr" }: MobileSe
           {language === "fr" ? "Appeler" : "Call"}
         </a>
         <a
-          href="https://wa.me/212699024526"
+          href={whatsappUrl}
           data-tracking-location={`service_mobile_${slug}_whatsapp`}
           className="flex min-h-11 items-center justify-center rounded border border-nexia-primary px-3 font-semibold text-nexia-primary"
         >
